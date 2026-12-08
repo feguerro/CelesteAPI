@@ -1,0 +1,165 @@
+---
+import EmptyState from '../../components/EmptyState.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCelesteData } from '../../lib/celesteApi';
+
+const data = await getCelesteData();
+const chapterMap = new Map(data.chapters.map((ch) => [ch.id, ch]));
+const roles = ['All', 'Protagonist', 'Antagonist', 'Ally', 'Mentor', 'NPC'];
+---
+
+<BaseLayout
+  title="Characters"
+  description="Meet Madeline, Badeline, Theo, Granny, Mr. Oshiro, and the Mountain Bird."
+  dataSource={data.source}
+>
+  <header class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div>
+      <p class="text-xs font-semibold tracking-wider text-badeline-400 uppercase">Cast & Voices</p>
+      <h1 class="mt-1 font-display text-3xl font-bold tracking-tight text-frost-50 sm:text-4xl">
+        Characters of Celeste
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm text-frost-400">
+        Filter by role or search by name and quote. Click a character’s debut chapter to jump straight to that level.
+      </p>
+    </div>
+
+    <input
+      id="char-search"
+      type="search"
+      placeholder="Search characters..."
+      class="w-full rounded-xl border border-white/15 bg-mountain-900 px-4 py-2.5 text-sm text-frost-50 placeholder:text-frost-400 focus:border-badeline-400 focus:outline-none sm:w-64"
+    />
+  </header>
+
+  <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter characters by role">
+    {roles.map((role, index) => (
+      <button
+        type="button"
+        data-role-btn={role}
+        class:list={[
+          'rounded-xl px-3.5 py-2 text-xs font-semibold transition',
+          index === 0
+            ? 'bg-badeline-500 text-white shadow-md shadow-badeline-500/25'
+            : 'border border-white/10 bg-mountain-900 text-frost-200 hover:bg-white/10',
+        ]}
+      >
+        {role}
+      </button>
+    ))}
+  </div>
+
+  <div id="chars-grid" class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {data.characters.map((char) => {
+      const debut = chapterMap.get(char.debutChapterId);
+      return (
+        <article
+          data-char-card
+          data-role={char.role}
+          data-search={`${char.name} ${char.description} ${char.iconicQuote}`.toLowerCase()}
+          class="flex flex-col justify-between rounded-2xl border border-white/10 bg-mountain-900/75 p-6 transition hover:border-badeline-400/40"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-lg bg-badeline-500/15 px-2.5 py-1 text-xs font-semibold text-badeline-400 ring-1 ring-badeline-500/30">
+                {char.role}
+              </span>
+              {char.playable && (
+                <span class="rounded-lg bg-dash-400/15 px-2.5 py-1 text-xs font-semibold text-dash-400">
+                  Playable
+                </span>
+              )}
+            </div>
+
+            <h2 class="mt-4 font-display text-xl font-bold text-frost-50">{char.name}</h2>
+            <p class="mt-2 text-sm leading-relaxed text-frost-200">{char.description}</p>
+
+            <blockquote class="mt-4 rounded-xl border-l-2 border-badeline-400 bg-mountain-950/60 px-3.5 py-2.5 text-xs italic text-frost-200">
+              “{char.iconicQuote}”
+            </blockquote>
+
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              {char.abilities.map((ability) => (
+                <span class="rounded-md bg-white/5 px-2 py-1 text-[11px] text-frost-400 ring-1 ring-white/10">
+                  {ability}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {debut && (
+            <div class="mt-6 border-t border-white/10 pt-4">
+              <a
+                href={`/chapters/${debut.id}`}
+                class="inline-flex items-center justify-between text-xs font-semibold text-dash-400 hover:underline"
+              >
+                <span>Debut: Ch {debut.number} — {debut.name} →</span>
+              </a>
+            </div>
+          )}
+        </article>
+      );
+    })}
+  </div>
+
+  <div id="chars-empty" class="mt-8 hidden">
+    <EmptyState
+      title="No characters match your filter"
+      message="Try another role or clear the search field."
+      resetId="chars-reset-btn"
+    />
+  </div>
+</BaseLayout>
+
+<script>
+  const searchInput = document.getElementById('char-search') as HTMLInputElement | null;
+  const roleButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-role-btn]'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-char-card]'));
+  const emptyBox = document.getElementById('chars-empty');
+  const resetBtn = document.getElementById('chars-reset-btn');
+
+  let activeRole = 'All';
+
+  function updateButtons() {
+    for (const btn of roleButtons) {
+      const isSelected = btn.dataset.roleBtn === activeRole;
+      btn.className = isSelected
+        ? 'rounded-xl px-3.5 py-2 text-xs font-semibold transition bg-badeline-500 text-white shadow-md shadow-badeline-500/25'
+        : 'rounded-xl px-3.5 py-2 text-xs font-semibold transition border border-white/10 bg-mountain-900 text-frost-200 hover:bg-white/10';
+    }
+  }
+
+  function applyFilters() {
+    const query = (searchInput?.value ?? '').trim().toLowerCase();
+    let visible = 0;
+
+    for (const card of cards) {
+      const role = card.dataset.role ?? '';
+      const haystack = card.dataset.search ?? '';
+      const matchesRole = activeRole === 'All' || role === activeRole;
+      const matchesText = !query || haystack.includes(query);
+
+      const show = matchesRole && matchesText;
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    }
+
+    emptyBox?.classList.toggle('hidden', visible > 0);
+  }
+
+  for (const btn of roleButtons) {
+    btn.addEventListener('click', () => {
+      activeRole = btn.dataset.roleBtn ?? 'All';
+      updateButtons();
+      applyFilters();
+    });
+  }
+
+  searchInput?.addEventListener('input', applyFilters);
+  resetBtn?.addEventListener('click', () => {
+    activeRole = 'All';
+    if (searchInput) searchInput.value = '';
+    updateButtons();
+    applyFilters();
+  });
+</script>

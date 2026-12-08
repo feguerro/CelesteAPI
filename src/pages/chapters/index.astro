@@ -1,0 +1,102 @@
+---
+import ChapterCard from '../../components/ChapterCard.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCelesteData } from '../../lib/celesteApi';
+
+const data = await getCelesteData();
+const sortedChapters = [...data.chapters].sort((a, b) => a.number - b.number);
+---
+
+<BaseLayout
+  title="Chapters"
+  description="Browse all Celeste Mountain chapters, A/B/C-Sides, and strawberry counts."
+  dataSource={data.source}
+>
+  <header class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div>
+      <p class="text-xs font-semibold tracking-wider text-dash-400 uppercase">Levels & Sides</p>
+      <h1 class="mt-1 font-display text-3xl font-bold tracking-tight text-frost-50 sm:text-4xl">
+        Celeste Mountain Chapters
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm text-frost-400">
+        Filter by B-Side/C-Side availability or search by chapter name. Click any chapter for its Crystal Hearts, soundtrack, and debut characters.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <input
+        id="chapter-search"
+        type="search"
+        placeholder="Search chapters..."
+        class="w-full rounded-xl border border-white/15 bg-mountain-900 px-4 py-2.5 text-sm text-frost-50 placeholder:text-frost-400 focus:border-dash-400 focus:outline-none sm:w-60"
+      />
+      <select
+        id="chapter-side-filter"
+        aria-label="Filter chapters by side"
+        class="rounded-xl border border-white/15 bg-mountain-900 px-3.5 py-2.5 text-sm text-frost-50 focus:border-dash-400 focus:outline-none"
+      >
+        <option value="all">All Chapters</option>
+        <option value="bside">Has B-Side</option>
+        <option value="cside">Has C-Side</option>
+        <option value="epilogue">Epilogue Only</option>
+      </select>
+    </div>
+  </header>
+
+  <div id="chapters-grid" class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {sortedChapters.map((chapter) => (
+      <ChapterCard chapter={chapter} />
+    ))}
+  </div>
+
+  <div id="chapters-empty" class="mt-8 hidden">
+    <EmptyState
+      title="No matching chapters found"
+      message="No chapters matched your search or side filter."
+      resetId="chapters-reset-btn"
+    />
+  </div>
+</BaseLayout>
+
+<script>
+  const searchInput = document.getElementById('chapter-search') as HTMLInputElement | null;
+  const sideSelect = document.getElementById('chapter-side-filter') as HTMLSelectElement | null;
+  const emptyBox = document.getElementById('chapters-empty');
+  const resetBtn = document.getElementById('chapters-reset-btn');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-chapter-card]'));
+
+  function applyFilters() {
+    const query = (searchInput?.value ?? '').trim().toLowerCase();
+    const side = sideSelect?.value ?? 'all';
+    let visible = 0;
+
+    for (const card of cards) {
+      const name = card.dataset.name ?? '';
+      const subtitle = card.dataset.subtitle ?? '';
+      const hasBSide = card.dataset.bside === 'true';
+      const hasCSide = card.dataset.cside === 'true';
+
+      const matchesText = !query || name.includes(query) || subtitle.includes(query);
+      const matchesSide =
+        side === 'all' ||
+        (side === 'bside' && hasBSide) ||
+        (side === 'cside' && hasCSide) ||
+        (side === 'epilogue' && !hasBSide);
+
+      const show = matchesText && matchesSide;
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    }
+
+    emptyBox?.classList.toggle('hidden', visible > 0);
+  }
+
+  searchInput?.addEventListener('input', applyFilters);
+  sideSelect?.addEventListener('change', applyFilters);
+  resetBtn?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    if (sideSelect) sideSelect.value = 'all';
+    applyFilters();
+  });
+</script>

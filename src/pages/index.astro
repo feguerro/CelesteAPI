@@ -1,0 +1,146 @@
+---
+import ChapterCard from '../components/ChapterCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDuration, getCelesteData } from '../lib/celesteApi';
+
+const data = await getCelesteData();
+const totalStrawberries = data.chapters.reduce((sum, ch) => sum + ch.redStrawberries, 0);
+const featuredChapters = data.chapters.slice(0, 3);
+const featuredTracks = data.soundtrack.slice(0, 3);
+---
+
+<BaseLayout title="Summit" dataSource={data.source}>
+  <!-- Hero -->
+  <section class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-mountain-900 via-mountain-900/90 to-mountain-800/80 px-6 py-12 sm:px-10 sm:py-16 lg:px-14">
+    <div class="max-w-3xl">
+      <div class="inline-flex items-center gap-2 rounded-full border border-dash-400/30 bg-dash-400/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-dash-400 uppercase">
+        <span>Celeste Mountain Compendium</span>
+      </div>
+      <h1 class="mt-5 font-display text-4xl font-bold tracking-tight text-frost-50 sm:text-5xl lg:text-6xl">
+        Climb every ridge. <span class="bg-gradient-to-r from-dash-400 via-badeline-400 to-strawberry-500 bg-clip-text text-transparent">Master every dash.</span>
+      </h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-frost-200 sm:text-lg">
+        Explore all 9 chapters of Celeste Mountain, discover A/B/C-Side Crystal Hearts, meet the cast, study Lena Raine’s soundtrack, and learn advanced movement tech.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href="/chapters"
+          class="inline-flex items-center gap-2 rounded-xl bg-strawberry-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-strawberry-500/25 transition hover:bg-strawberry-600"
+        >
+          Browse Chapters
+          <span>→</span>
+        </a>
+        <a
+          href="/soundtrack"
+          class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-frost-50 transition hover:bg-white/10"
+        >
+          Listen & Explore OST
+        </a>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="mt-12 grid grid-cols-2 gap-4 border-t border-white/10 pt-8 sm:grid-cols-4">
+      <div class="rounded-2xl bg-mountain-950/60 p-4 ring-1 ring-white/10">
+        <p class="text-xs font-medium text-frost-400 uppercase">Chapters</p>
+        <p class="mt-1 font-display text-2xl font-bold text-frost-50">{data.chapters.length}</p>
+      </div>
+      <div class="rounded-2xl bg-mountain-950/60 p-4 ring-1 ring-white/10">
+        <p class="text-xs font-medium text-frost-400 uppercase">Red Berries</p>
+        <p class="mt-1 font-display text-2xl font-bold text-strawberry-500">{totalStrawberries}</p>
+      </div>
+      <div class="rounded-2xl bg-mountain-950/60 p-4 ring-1 ring-white/10">
+        <p class="text-xs font-medium text-frost-400 uppercase">Characters</p>
+        <p class="mt-1 font-display text-2xl font-bold text-badeline-400">{data.characters.length}</p>
+      </div>
+      <div class="rounded-2xl bg-mountain-950/60 p-4 ring-1 ring-white/10">
+        <p class="text-xs font-medium text-frost-400 uppercase">OST Tracks</p>
+        <p class="mt-1 font-display text-2xl font-bold text-dash-400">{data.soundtrack.length}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Chapters -->
+  <section class="mt-14">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="font-display text-2xl font-bold tracking-tight text-frost-50 sm:text-3xl">
+          Featured Chapters
+        </h2>
+        <p class="mt-1 text-sm text-frost-400">
+          Select any chapter to inspect its Crystal Hearts, soundtrack, and characters.
+        </p>
+      </div>
+      <a href="/chapters" class="text-sm font-semibold text-dash-400 transition hover:text-frost-50">
+        View all {data.chapters.length} chapters →
+      </a>
+    </div>
+
+    <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {featuredChapters.map((chapter) => (
+        <ChapterCard chapter={chapter} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Interconnected Sections: Soundtrack + Cast + Mechanics -->
+  <section class="mt-16 grid gap-6 lg:grid-cols-2">
+    <div class="rounded-2xl border border-white/10 bg-mountain-900/70 p-6 sm:p-8">
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="font-display text-xl font-bold text-frost-50">Soundtrack Highlights</h2>
+        <a href="/soundtrack" class="text-xs font-semibold text-dash-400 hover:underline">
+          All tracks →
+        </a>
+      </div>
+      <ul class="mt-5 divide-y divide-white/10">
+        {featuredTracks.map((track) => (
+          <li class="flex items-center justify-between gap-4 py-3.5 first:pt-0 last:pb-0">
+            <div>
+              <p class="font-medium text-frost-50">{track.title}</p>
+              <p class="text-xs text-frost-400">
+                {track.composer} · {track.mood}
+              </p>
+            </div>
+            <div class="text-right font-mono text-xs text-frost-200">
+              <span class="block">{formatDuration(track.durationSeconds)}</span>
+              {track.bpm && <span class="text-frost-400">{track.bpm} BPM</span>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-mountain-900/70 p-6 sm:p-8">
+      <div>
+        <div class="flex items-center justify-between gap-4">
+          <h2 class="font-display text-xl font-bold text-frost-50">Movement & Collectibles</h2>
+          <a href="/mechanics" class="text-xs font-semibold text-dash-400 hover:underline">
+            Tech guide →
+          </a>
+        </div>
+        <p class="mt-2 text-sm text-frost-400">
+          From basic 8-directional dashes to speedrun tech like Wavedashes and Wallbounces.
+        </p>
+
+        <div class="mt-5 flex flex-wrap gap-2">
+          {data.mechanics.map((mech) => (
+            <a
+              href={`/chapters/${mech.introducedChapterId}`}
+              class="rounded-xl border border-white/10 bg-mountain-950/60 px-3.5 py-2 text-xs font-medium text-frost-200 transition hover:border-dash-400/50 hover:text-dash-400"
+            >
+              {mech.name} · <span class="text-frost-400">{mech.difficulty}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-5">
+        <span class="text-xs text-frost-400">Meet Madeline, Badeline, Theo & more</span>
+        <a href="/characters" class="text-sm font-semibold text-badeline-400 hover:underline">
+          Explore Characters →
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

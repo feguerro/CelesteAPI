@@ -1,0 +1,143 @@
+---
+import EmptyState from '../../components/EmptyState.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDuration, getCelesteData } from '../../lib/celesteApi';
+
+const data = await getCelesteData();
+const chapterMap = new Map(data.chapters.map((ch) => [ch.id, ch]));
+const totalSeconds = data.soundtrack.reduce((sum, t) => sum + t.durationSeconds, 0);
+---
+
+<BaseLayout
+  title="Soundtrack"
+  description="Explore Celeste's soundtrack by Lena Raine with BPM, duration, mood, and chapter links."
+  dataSource={data.source}
+>
+  <header class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div>
+      <p class="text-xs font-semibold tracking-wider text-dash-400 uppercase">Music & OST</p>
+      <h1 class="mt-1 font-display text-3xl font-bold tracking-tight text-frost-50 sm:text-4xl">
+        Celeste Original Soundtrack
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm text-frost-400">
+        {data.soundtrack.length} featured tracks by Lena Raine ({formatDuration(totalSeconds)} total). Search by title or mood, or filter by tempo.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <input
+        id="ost-search"
+        type="search"
+        placeholder="Search title or mood..."
+        class="w-full rounded-xl border border-white/15 bg-mountain-900 px-4 py-2.5 text-sm text-frost-50 placeholder:text-frost-400 focus:border-dash-400 focus:outline-none sm:w-60"
+      />
+      <select
+        id="ost-tempo-filter"
+        aria-label="Filter tracks by tempo"
+        class="rounded-xl border border-white/15 bg-mountain-900 px-3.5 py-2.5 text-sm text-frost-50 focus:border-dash-400 focus:outline-none"
+      >
+        <option value="all">All Tempos</option>
+        <option value="chill">Steady (&lt; 125 BPM)</option>
+        <option value="driving">Energetic (125+ BPM)</option>
+      </select>
+    </div>
+  </header>
+
+  <div id="ost-list" class="mt-8 grid gap-4">
+    {data.soundtrack.map((track, idx) => {
+      const chapter = track.chapterId ? chapterMap.get(track.chapterId) : null;
+      return (
+        <article
+          data-ost-card
+          data-search={`${track.title} ${track.mood} ${track.composer}`.toLowerCase()}
+          data-bpm={String(track.bpm ?? 0)}
+          class="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-mountain-900/75 p-5 transition hover:border-dash-400/40 sm:flex-row sm:items-center sm:p-6"
+        >
+          <div class="flex items-start gap-4">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-mountain-950 font-mono text-xs font-bold text-dash-400 ring-1 ring-white/10">
+              {String(idx + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="font-display text-lg font-bold text-frost-50">{track.title}</h2>
+                <span class="rounded-md bg-white/5 px-2 py-0.5 text-[11px] font-medium text-frost-200 ring-1 ring-white/10">
+                  {track.side}
+                </span>
+              </div>
+              <p class="mt-1 text-xs text-frost-400">
+                {track.composer} · Mood: <span class="text-frost-200">{track.mood}</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-3 sm:border-t-0 sm:pt-0">
+            <div class="flex items-center gap-4 font-mono text-xs">
+              {track.bpm && (
+                <span class="rounded-lg bg-mountain-950/80 px-2.5 py-1 text-golden-400 ring-1 ring-white/10">
+                  {track.bpm} BPM
+                </span>
+              )}
+              <span class="text-frost-200">{formatDuration(track.durationSeconds)}</span>
+            </div>
+
+            {chapter && (
+              <a
+                href={`/chapters/${chapter.id}`}
+                class="rounded-xl bg-dash-400/15 px-3.5 py-2 text-xs font-semibold text-dash-400 transition hover:bg-dash-400/25"
+              >
+                Ch {chapter.number}: {chapter.name} →
+              </a>
+            )}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <div id="ost-empty" class="mt-8 hidden">
+    <EmptyState
+      title="No tracks found"
+      message="No soundtrack entries matched your search or tempo filter."
+      resetId="ost-reset-btn"
+    />
+  </div>
+</BaseLayout>
+
+<script>
+  const searchInput = document.getElementById('ost-search') as HTMLInputElement | null;
+  const tempoSelect = document.getElementById('ost-tempo-filter') as HTMLSelectElement | null;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-ost-card]'));
+  const emptyBox = document.getElementById('ost-empty');
+  const resetBtn = document.getElementById('ost-reset-btn');
+
+  function applyFilters() {
+    const query = (searchInput?.value ?? '').trim().toLowerCase();
+    const tempo = tempoSelect?.value ?? 'all';
+    let visible = 0;
+
+    for (const card of cards) {
+      const haystack = card.dataset.search ?? '';
+      const bpm = Number(card.dataset.bpm ?? 0);
+
+      const matchesText = !query || haystack.includes(query);
+      const matchesTempo =
+        tempo === 'all' ||
+        (tempo === 'chill' && bpm > 0 && bpm < 125) ||
+        (tempo === 'driving' && bpm >= 125);
+
+      const show = matchesText && matchesTempo;
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    }
+
+    emptyBox?.classList.toggle('hidden', visible > 0);
+  }
+
+  searchInput?.addEventListener('input', applyFilters);
+  tempoSelect?.addEventListener('change', applyFilters);
+  resetBtn?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    if (tempoSelect) tempoSelect.value = 'all';
+    applyFilters();
+  });
+</script>

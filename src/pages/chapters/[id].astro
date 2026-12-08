@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDuration, getCelesteData } from '../../lib/celesteApi';
+
+export async function getStaticPaths() {
+  const data = await getCelesteData();
+  const sorted = [...data.chapters].sort((a, b) => a.number - b.number);
+
+  return sorted.map((chapter, idx) => ({
+    params: { id: chapter.id },
+    props: {
+      chapter,
+      prevChapter: idx > 0 ? sorted[idx - 1] : null,
+      nextChapter: idx < sorted.length - 1 ? sorted[idx + 1] : null,
+      debutCharacters: data.characters.filter((c) => c.debutChapterId === chapter.id),
+      tracks: data.soundtrack.filter((t) => t.chapterId === chapter.id),
+      mechanics: data.mechanics.filter((m) => m.introducedChapterId === chapter.id),
+      collectibles: data.collectibles.filter((c) => c.chapterId === chapter.id),
+      dataSource: data.source,
+    },
+  }));
+}
+
+const {
+  chapter,
+  prevChapter,
+  nextChapter,
+  debutCharacters,
+  tracks,
+  mechanics,
+  collectibles,
+  dataSource,
+} = Astro.props;
+---
+
+<BaseLayout title={chapter.name} description={chapter.subtitle} dataSource={dataSource}>
+  <nav class="mb-6 flex items-center gap-2 text-xs text-frost-400" aria-label="Breadcrumb">
+    <a href="/" class="hover:text-frost-50">Summit</a>
+    <span>/</span>
+    <a href="/chapters" class="hover:text-frost-50">Chapters</a>
+    <span>/</span>
+    <span class="text-frost-50">{chapter.name}</span>
+  </nav>
+
+  <!-- Chapter Header -->
+  <section class="relative overflow-hidden rounded-3xl border border-white/10 bg-mountain-900/80 p-6 sm:p-10">
+    <div class="absolute inset-x-0 top-0 h-1.5" style={`background-color: ${chapter.themeColor};`}></div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <span class="rounded-lg bg-white/10 px-3 py-1 font-mono text-xs font-semibold text-frost-50">
+        CHAPTER {String(chapter.number).padStart(2, '0')}
+      </span>
+      <span class="rounded-lg bg-strawberry-500/15 px-3 py-1 text-xs font-semibold text-strawberry-500 ring-1 ring-strawberry-500/25">
+        🍓 {chapter.redStrawberries} Red Strawberries
+      </span>
+      {chapter.hasCassette && (
+        <span class="rounded-lg bg-dash-400/15 px-3 py-1 text-xs font-semibold text-dash-400 ring-1 ring-dash-400/25">
+          📼 Cassette Tape
+        </span>
+      )}
+    </div>
+
+    <h1 class="mt-4 font-display text-3xl font-bold tracking-tight text-frost-50 sm:text-5xl">
+      {chapter.name}
+    </h1>
+    <p class="mt-2 text-base font-medium text-frost-400">{chapter.subtitle}</p>
+    <p class="mt-4 max-w-3xl text-sm leading-relaxed text-frost-200 sm:text-base">
+      {chapter.description}
+    </p>
+  </section>
+
+  <!-- Sides & Crystal Hearts -->
+  <section class="mt-10">
+    <h2 class="font-display text-2xl font-bold text-frost-50">Sides & Crystal Hearts</h2>
+    <div class="mt-4 grid gap-4 md:grid-cols-3">
+      {chapter.sides.map((side) => (
+        <div class="rounded-2xl border border-white/10 bg-mountain-900/70 p-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display text-sm font-bold text-frost-50">{side.side}</span>
+            <span
+              class:list={[
+                'rounded-full px-2.5 py-0.5 text-[11px] font-semibold',
+                side.crystalHeartColor === 'Blue' && 'bg-dash-400/15 text-dash-400',
+                side.crystalHeartColor === 'Red' && 'bg-strawberry-500/15 text-strawberry-500',
+                side.crystalHeartColor === 'Gold' && 'bg-golden-400/15 text-golden-400',
+              ]}
+            >
+              {side.crystalHeartColor} Heart
+            </span>
+          </div>
+          <p class="mt-2 font-medium text-frost-200">{side.crystalHeartName}</p>
+          <p class="mt-2 text-xs leading-relaxed text-frost-400">{side.unlockedBy}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Interconnected Relations -->
+  <section class="mt-10 grid gap-6 lg:grid-cols-3">
+    <!-- Soundtrack -->
+    <div class="rounded-2xl border border-white/10 bg-mountain-900/70 p-6">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-frost-50">Soundtrack</h3>
+        <a href="/soundtrack" class="text-xs font-semibold text-dash-400 hover:underline">All OST →</a>
+      </div>
+      {tracks.length > 0 ? (
+        <ul class="mt-4 space-y-3">
+          {tracks.map((track) => (
+            <li class="rounded-xl bg-mountain-950/60 p-3.5 ring-1 ring-white/10">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-medium text-frost-50">{track.title}</p>
+                <span class="font-mono text-xs text-dash-400">
+                  {formatDuration(track.durationSeconds)}
+                </span>
+              </div>
+              <p class="mt-1 text-xs text-frost-400">
+                {track.composer} · {track.bpm ? `${track.bpm} BPM` : track.side}
+              </p>
+              <p class="mt-1 text-xs text-frost-200">{track.mood}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-4 text-sm text-frost-400">
+          No chapter-specific track logged yet. Browse the full <a href="/soundtrack" class="text-dash-400 underline">Soundtrack</a>.
+        </p>
+      )}
+    </div>
+
+    <!-- Debuting Characters -->
+    <div class="rounded-2xl border border-white/10 bg-mountain-900/70 p-6">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-frost-50">Debuting Characters</h3>
+        <a href="/characters" class="text-xs font-semibold text-badeline-400 hover:underline">All Cast →</a>
+      </div>
+      {debutCharacters.length > 0 ? (
+        <ul class="mt-4 space-y-3">
+          {debutCharacters.map((char) => (
+            <li class="rounded-xl bg-mountain-950/60 p-3.5 ring-1 ring-white/10">
+              <div class="flex items-center justify-between">
+                <p class="font-medium text-frost-50">{char.name}</p>
+                <span class="text-xs text-badeline-400">{char.role}</span>
+              </div>
+              <p class="mt-1 text-xs italic text-frost-400">“{char.iconicQuote}”</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-4 text-sm text-frost-400">
+          No new characters debut in this chapter.
+        </p>
+      )}
+    </div>
+
+    <!-- Mechanics & Collectibles -->
+    <div class="rounded-2xl border border-white/10 bg-mountain-900/70 p-6">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-frost-50">Mechanics & Secrets</h3>
+        <a href="/mechanics" class="text-xs font-semibold text-dash-400 hover:underline">Tech Guide →</a>
+      </div>
+      {mechanics.length > 0 || collectibles.length > 0 ? (
+        <ul class="mt-4 space-y-3">
+          {mechanics.map((mech) => (
+            <li class="rounded-xl bg-mountain-950/60 p-3.5 ring-1 ring-white/10">
+              <div class="flex items-center justify-between">
+                <p class="font-medium text-frost-50">{mech.name}</p>
+                <span class="text-xs text-golden-400">{mech.difficulty}</span>
+              </div>
+              <p class="mt-1 text-xs text-frost-400">{mech.inputHint}</p>
+            </li>
+          ))}
+          {collectibles.map((col) => (
+            <li class="rounded-xl bg-mountain-950/60 p-3.5 ring-1 ring-dash-400/30">
+              <p class="font-medium text-dash-400">{col.name}</p>
+              <p class="mt-1 text-xs text-frost-200">{col.unlockRequirement}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-4 text-sm text-frost-400">
+          Builds on core movement from earlier chapters.
+        </p>
+      )}
+    </div>
+  </section>
+
+  <!-- Chapter Pagination -->
+  <nav class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-8" aria-label="Chapter navigation">
+    {prevChapter ? (
+      <a
+        href={`/chapters/${prevChapter.id}`}
+        class="rounded-xl border border-white/15 bg-mountain-900/80 px-4 py-3 text-sm font-medium text-frost-200 transition hover:border-dash-400/50 hover:text-frost-50"
+      >
+        ← Ch {prevChapter.number}: {prevChapter.name}
+      </a>
+    ) : (
+      <span></span>
+    )}
+
+    {nextChapter && (
+      <a
+        href={`/chapters/${nextChapter.id}`}
+        class="rounded-xl border border-white/15 bg-mountain-900/80 px-4 py-3 text-sm font-medium text-frost-200 transition hover:border-dash-400/50 hover:text-frost-50"
+      >
+        Ch {nextChapter.number}: {nextChapter.name} →
+      </a>
+    )}
+  </nav>
+</BaseLayout>
