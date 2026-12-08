@@ -1,0 +1,129 @@
+import fallbackData from '../data/celesteFallback.json';
+
+export type SideType = 'A-Side' | 'B-Side' | 'C-Side';
+
+export interface ChapterSide {
+  side: SideType;
+  crystalHeartName: string;
+  crystalHeartColor: 'Blue' | 'Red' | 'Gold';
+  unlockedBy: string;
+}
+
+export interface Chapter {
+  id: string;
+  number: number;
+  name: string;
+  subtitle: string;
+  description: string;
+  redStrawberries: number;
+  hasCassette: boolean;
+  hasBSide: boolean;
+  hasCSide: boolean;
+  sides: ChapterSide[];
+  themeColor: string;
+}
+
+export interface Character {
+  id: string;
+  name: string;
+  role: 'Protagonist' | 'Antagonist' | 'Ally' | 'Mentor' | 'NPC';
+  playable: boolean;
+  debutChapterId: string;
+  description: string;
+  abilities: string[];
+  iconicQuote: string;
+}
+
+export interface Collectible {
+  id: string;
+  name: string;
+  category: 'Strawberry' | 'Heart' | 'Cassette' | 'Special';
+  chapterId: string | null;
+  rarity: 'Common' | 'Uncommon' | 'Rare' | 'Legendary';
+  description: string;
+  unlockRequirement: string;
+}
+
+export interface Mechanic {
+  id: string;
+  name: string;
+  category: 'Core' | 'Environmental' | 'Advanced Tech';
+  difficulty: 'Beginner' | 'Intermediate' | 'Advanced' | 'Expert';
+  introducedChapterId: string;
+  description: string;
+  inputHint: string;
+}
+
+export interface SoundtrackTrack {
+  id: string;
+  title: string;
+  composer: string;
+  chapterId: string | null;
+  side: SideType | 'Menu' | 'Cutscene';
+  durationSeconds: number;
+  bpm: number | null;
+  mood: string;
+}
+
+export interface CelesteBundle {
+  chapters: Chapter[];
+  characters: Character[];
+  collectibles: Collectible[];
+  mechanics: Mechanic[];
+  soundtrack: SoundtrackTrack[];
+  source: 'api' | 'fallback';
+}
+
+const API_BASE = import.meta.env.CELESTE_API_URL ?? 'http://localhost:3000/api/v1';
+
+async function fetchCollection<T>(endpoint: string): Promise<T[] | null> {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1500);
+    const res = await fetch(`${API_BASE}${endpoint}`, { signal: controller.signal });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const json = (await res.json()) as { data?: T[] };
+    return Array.isArray(json.data) ? json.data : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function getCelesteData(): Promise<CelesteBundle> {
+  const [chapters, characters, collectibles, mechanics, soundtrack] = await Promise.all([
+    fetchCollection<Chapter>('/chapters'),
+    fetchCollection<Character>('/characters'),
+    fetchCollection<Collectible>('/collectibles'),
+    fetchCollection<Mechanic>('/mechanics'),
+    fetchCollection<SoundtrackTrack>('/soundtrack'),
+  ]);
+
+  const allFromApi = chapters && characters && collectibles && mechanics && soundtrack;
+
+  if (allFromApi) {
+    return {
+      chapters,
+      characters,
+      collectibles,
+      mechanics,
+      soundtrack,
+      source: 'api',
+    };
+  }
+
+  return {
+    chapters: fallbackData.chapters as Chapter[],
+    characters: fallbackData.characters as Character[],
+    collectibles: fallbackData.collectibles as Collectible[],
+    mechanics: fallbackData.mechanics as Mechanic[],
+    soundtrack: fallbackData.soundtrack as SoundtrackTrack[],
+    source: 'fallback',
+  };
+}
+
+export function formatDuration(seconds: number): string {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${mins}:${String(secs).padStart(2, '0')}`;
+}

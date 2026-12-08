@@ -1,0 +1,516 @@
+{
+  "chapters": [
+    {
+      "id": "ch-1",
+      "number": 1,
+      "name": "Forsaken City",
+      "subtitle": "Chapter 1 — An abandoned metropolis at the foot of Celeste Mountain",
+      "description": "Madeline begins her climb through crumbling concrete towers, traffic blocks, and zip movers while meeting Theo for the first time.",
+      "redStrawberries": 20,
+      "hasCassette": true,
+      "hasBSide": true,
+      "hasCSide": true,
+      "themeColor": "#4A90E2",
+      "sides": [
+        {
+          "side": "A-Side",
+          "crystalHeartName": "Forsaken City Blue Heart",
+          "crystalHeartColor": "Blue",
+          "unlockedBy": "Solve the satellite bird-dash color sequence puzzle."
+        },
+        {
+          "side": "B-Side",
+          "crystalHeartName": "Sever the Skyline",
+          "crystalHeartColor": "Red",
+          "unlockedBy": "Collect the Cassette Tape in Forsaken City A-Side."
+        },
+        {
+          "side": "C-Side",
+          "crystalHeartName": "Forsaken City Golden Heart",
+          "crystalHeartColor": "Gold",
+          "unlockedBy": "Complete all B-Sides to unlock C-Sides."
+        }
+      ]
+    },
+    {
+      "id": "ch-2",
+      "number": 2,
+      "name": "Old Site",
+      "subtitle": "Chapter 2 — Ancient ruins haunted by a mirror self",
+      "description": "Dream blocks let Madeline dash through solid space, culminating in her first confrontation with Part of Her (Badeline).",
+      "redStrawberries": 18,
+      "hasCassette": true,
+      "hasBSide": true,
+      "hasCSide": true,
+      "themeColor": "#5B4B8A",
+      "sides": [
+        {
+          "side": "A-Side",
+          "crystalHeartName": "Resurrections Blue Heart",
+          "crystalHeartColor": "Blue",
+          "unlockedBy": "Use the awake-dream dash trick before waking up."
+        },
+        {
+          "side": "B-Side",
+          "crystalHeartName": "Black Moonrise",
+          "crystalHeartColor": "Red",
+          "unlockedBy": "Collect the Cassette Tape in Old Site A-Side."
+        },
+        {
+          "side": "C-Side",
+          "crystalHeartName": "Old Site Golden Heart",
+          "crystalHeartColor": "Gold",
+          "unlockedBy": "Complete all B-Sides to unlock C-Sides."
+        }
+      ]
+    },
+    {
+      "id": "ch-3",
+      "number": 3,
+      "name": "Celestial Resort",
+      "subtitle": "Chapter 3 — A dilapidated mountain hotel run by Mr. Oshiro",
+      "description": "Dust bunnies and cluttered hallways test precision timing as Madeline tries to help Mr. Oshiro clean up the resort.",
+      "redStrawberries": 25,
+      "hasCassette": true,
+      "hasBSide": true,
+      "hasCSide": true,
+      "themeColor": "#C0392B",
+      "sides": [
+        {
+          "side": "A-Side",
+          "crystalHeartName": "Scattered and Lost Blue Heart",
+          "crystalHeartColor": "Blue",
+          "unlockedBy": "Hidden behind breakable ceiling blocks in the Presidential Suite."
+        },
+        {
+          "side": "B-Side",
+          "crystalHeartName": "Good Karma",
+          "crystalHeartColor": "Red",
+          "unlockedBy": "Collect the Cassette Tape in Celestial Resort A-Side."
+        },
+        {
+          "side": "C-Side",
+          "crystalHeartName": "Celestial Resort Golden Heart",
+          "crystalHeartColor": "Gold",
+          "unlockedBy": "Complete all B-Sides to unlock C-Sides."
+        }
+      ]
+    },
+    {
+      "id": "ch-4",
+      "number": 4,
+      "name": "Golden Ridge",
+      "subtitle": "Chapter 4 — Windswept cliffs and moving gondolas",
+      "description": "Strong mountain winds, cloud platforms, and green bubbles carry Madeline higher until a panic attack strikes on the gondola.",
+      "redStrawberries": 29,
+      "hasCassette": true,
+      "hasBSide": true,
+      "hasCSide": true,
+      "themeColor": "#E67E22",
+      "sides": [
+        {
+          "side": "A-Side",
+          "crystalHeartName": "Golden Ridge Blue Heart",
+          "crystalHeartColor": "Blue",
+          "unlockedBy": "Duck on the white block at the end of a secret room (SMB3 reference)."
+        },
+        {
+          "side": "B-Side",
+          "crystalHeartName": "Golden Feather",
+          "crystalHeartColor": "Red",
+          "unlockedBy": "Collect the Cassette Tape in Golden Ridge A-Side."
+        },
+        {
+          "side": "C-Side",
+          "crystalHeartName": "Golden Ridge Golden Heart",
+          "crystalHeartColor": "Gold",
+          "unlockedBy": "Complete all B-Sides to unlock C-Sides."
+        }
+      ]
+    },
+    {
+      "id": "ch-5",
+      "number": 5,
+      "name": "Mirror Temple",
+      "subtitle": "Chapter 5 — Dark labyrinths reflecting inner fears",
+      "description": "Seekers pursue Madeline through shadowy corridors as she rescues Theo trapped inside a crystal.",
+      "redStrawberries": 31,
+      "hasCassette": true,
+      "hasBSide": true,
+      "hasCSide": true,
+      "themeColor": "#8E44AD",
+      "sides": [
+        {
+          "side": "A-Side",
+          "crystalHeartName": "Quiet and Falling Blue Heart",
+          "crystalHeartColor": "Blue",
+          "unlockedBy": "Find the hidden path in the mirror depths."
+        },
+        {
+          "side": "B-Side",
+          "crystalHeartName": "Mirror Magic",
+          "crystalHeartColor": "Red",
+          "unlockedBy": "Collect the Cassette Tape in Mirror Temple A-Side."
+        },
+        {
+          "side": "C-Side",
+          "crystalHeartName": "Mirror Temple Golden Heart",
+          "crystalHeartColor": "Gold",
+          "unlockedBy": "Complete all B-Sides to unlock C-Sides."
+        }
+      ]
+    },
+    {
+      "id": "ch-6",
+      "number": 6,
+      "name": "Reflection",
+      "subtitle": "Chapter 6 — Beneath the mountain, confronting Badeline",
+      "description": "After falling to the bottom of the mountain, Madeline uses the golden feather and reconciles with Badeline, gaining a double dash.",
+      "redStrawberries": 0,
+      "hasCassette": true,
+      "hasBSide": true,
+      "hasCSide": true,
+      "themeColor": "#2C3E50",
+      "sides": [
+        {
+          "side": "A-Side",
+          "crystalHeartName": "Reflection Blue Heart",
+          "crystalHeartColor": "Blue",
+          "unlockedBy": "Match the torch colors to the Forsaken City satellite pattern."
+        },
+        {
+          "side": "B-Side",
+          "crystalHeartName": "Center of the Earth",
+          "crystalHeartColor": "Red",
+          "unlockedBy": "Collect the Cassette Tape in Reflection A-Side."
+        },
+        {
+          "side": "C-Side",
+          "crystalHeartName": "Reflection Golden Heart",
+          "crystalHeartColor": "Gold",
+          "unlockedBy": "Complete all B-Sides to unlock C-Sides."
+        }
+      ]
+    },
+    {
+      "id": "ch-7",
+      "number": 7,
+      "name": "The Summit",
+      "subtitle": "Chapter 7 — The final ascent combining every obstacle",
+      "description": "Madeline and Badeline climb together through remixed sections of every prior chapter to reach the peak of Celeste Mountain.",
+      "redStrawberries": 47,
+      "hasCassette": true,
+      "hasBSide": true,
+      "hasCSide": true,
+      "themeColor": "#E84393",
+      "sides": [
+        {
+          "side": "A-Side",
+          "crystalHeartName": "The Summit Blue Heart",
+          "crystalHeartColor": "Blue",
+          "unlockedBy": "Collect the 6 hidden gems across the Summit ascent."
+        },
+        {
+          "side": "B-Side",
+          "crystalHeartName": "No More Running",
+          "crystalHeartColor": "Red",
+          "unlockedBy": "Collect the Cassette Tape in The Summit A-Side."
+        },
+        {
+          "side": "C-Side",
+          "crystalHeartName": "The Summit Golden Heart",
+          "crystalHeartColor": "Gold",
+          "unlockedBy": "Complete all B-Sides to unlock C-Sides."
+        }
+      ]
+    },
+    {
+      "id": "ch-8",
+      "number": 8,
+      "name": "Core",
+      "subtitle": "Chapter 8 — Fire and ice deep inside the mountain",
+      "description": "Dashes do not recharge in midair or on the ground unless touching crystals or switching between hot and cold states.",
+      "redStrawberries": 5,
+      "hasCassette": true,
+      "hasBSide": true,
+      "hasCSide": true,
+      "themeColor": "#D35400",
+      "sides": [
+        {
+          "side": "A-Side",
+          "crystalHeartName": "Heart of the Mountain",
+          "crystalHeartColor": "Blue",
+          "unlockedBy": "Reach the core chamber at the end of Chapter 8 A-Side."
+        },
+        {
+          "side": "B-Side",
+          "crystalHeartName": "Say Goodbye",
+          "crystalHeartColor": "Red",
+          "unlockedBy": "Collect the Cassette Tape in Core A-Side."
+        },
+        {
+          "side": "C-Side",
+          "crystalHeartName": "Core Golden Heart",
+          "crystalHeartColor": "Gold",
+          "unlockedBy": "Complete all B-Sides to unlock C-Sides."
+        }
+      ]
+    },
+    {
+      "id": "ch-9",
+      "number": 9,
+      "name": "Farewell",
+      "subtitle": "Chapter 9 — A dreamlike epilogue beyond the summit",
+      "description": "Madeline journeys through space-like ruins filled with jellyfish, pufferfish, and wavedash challenges to say goodbye to Granny.",
+      "redStrawberries": 0,
+      "hasCassette": false,
+      "hasBSide": false,
+      "hasCSide": false,
+      "themeColor": "#00CEC9",
+      "sides": [
+        {
+          "side": "A-Side",
+          "crystalHeartName": "Farewell (Moon Berry)",
+          "crystalHeartColor": "Blue",
+          "unlockedBy": "Complete the final screen of Farewell."
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "char-madeline",
+      "name": "Madeline",
+      "role": "Protagonist",
+      "playable": true,
+      "debutChapterId": "ch-1",
+      "description": "A young woman climbing Celeste Mountain while confronting her anxiety, depression, and self-doubt.",
+      "abilities": ["8-Directional Air Dash", "Wall Climb", "Double Dash (with Badeline)"],
+      "iconicQuote": "I can do this."
+    },
+    {
+      "id": "char-badeline",
+      "name": "Badeline",
+      "role": "Antagonist",
+      "playable": false,
+      "debutChapterId": "ch-2",
+      "description": "The physical manifestation of Madeline’s anxiety and pragmatic fear, who later becomes her partner.",
+      "abilities": ["Laser Beams", "Shadow Orbs", "Double Dash Boost"],
+      "iconicQuote": "You are not a mountain climber."
+    },
+    {
+      "id": "char-theo",
+      "name": "Theo",
+      "role": "Ally",
+      "playable": false,
+      "debutChapterId": "ch-1",
+      "description": "A friendly traveler and photographer from Seattle who helps Madeline breathe through panic attacks.",
+      "abilities": ["Feather Breathing Technique", "InstaPix Photography"],
+      "iconicQuote": "Just picture a feather floating in front of you."
+    },
+    {
+      "id": "char-granny",
+      "name": "Granny (Celia)",
+      "role": "Mentor",
+      "playable": false,
+      "debutChapterId": "ch-1",
+      "description": "An elderly woman living at the base of Celeste Mountain who offers cryptic wisdom and encouragement.",
+      "abilities": ["Mountain Lore", "Sardonic Humor"],
+      "iconicQuote": "It is funny how we get attached to the struggle."
+    },
+    {
+      "id": "char-oshiro",
+      "name": "Mr. Oshiro",
+      "role": "NPC",
+      "playable": false,
+      "debutChapterId": "ch-3",
+      "description": "The spectral concierge of the Celestial Resort, clinging desperately to the hotel’s past glory.",
+      "abilities": ["Poltergeist Charge", "Dust Bunny Summoning"],
+      "iconicQuote": "Welcome to the Celestial Resort!"
+    },
+    {
+      "id": "char-bird",
+      "name": "Mountain Bird",
+      "role": "Mentor",
+      "playable": false,
+      "debutChapterId": "ch-1",
+      "description": "A small blue bird that guides Madeline through key mechanics like dashing and wavedashing.",
+      "abilities": ["Flight", "Dash Tutorial Prompts"],
+      "iconicQuote": "Caw!"
+    }
+  ],
+  "collectibles": [
+    {
+      "id": "col-red-berry",
+      "name": "Red Strawberry",
+      "category": "Strawberry",
+      "chapterId": null,
+      "rarity": "Common",
+      "description": "There are 175 Red Strawberries scattered across Chapters 1–8. They are optional challenges that impress your friends.",
+      "unlockRequirement": "Touch the strawberry and stand safely on solid ground."
+    },
+    {
+      "id": "col-winged-berry",
+      "name": "Winged Strawberry",
+      "category": "Strawberry",
+      "chapterId": null,
+      "rarity": "Uncommon",
+      "description": "A strawberry that flies away permanently if you dash in the same room.",
+      "unlockRequirement": "Reach the strawberry without using Dash in that screen."
+    },
+    {
+      "id": "col-golden-berry",
+      "name": "Golden Strawberry",
+      "category": "Strawberry",
+      "chapterId": null,
+      "rarity": "Legendary",
+      "description": "Appears at the start of a chapter after beating all B-Sides; requires completing the entire level without dying.",
+      "unlockRequirement": "Carry it from the first screen to the end of the chapter deathless."
+    },
+    {
+      "id": "col-moon-berry",
+      "name": "Moon Berry",
+      "category": "Strawberry",
+      "chapterId": "ch-9",
+      "rarity": "Legendary",
+      "description": "A secret cyan strawberry hidden past the final screen of Farewell.",
+      "unlockRequirement": "Take the hidden reverse path at the end of Farewell."
+    },
+    {
+      "id": "col-cassette",
+      "name": "Cassette Tape",
+      "category": "Cassette",
+      "chapterId": null,
+      "rarity": "Rare",
+      "description": "Rhythm-synced secret collectibles hidden in Chapters 1–8 that unlock each chapter’s B-Side remix.",
+      "unlockRequirement": "Navigate the alternating cassette-block rhythm room."
+    },
+    {
+      "id": "col-crystal-heart",
+      "name": "Crystal Heart",
+      "category": "Heart",
+      "chapterId": null,
+      "rarity": "Rare",
+      "description": "Blue, Red, and Golden hearts earned by solving secrets in A-Sides or completing B-Sides and C-Sides.",
+      "unlockRequirement": "Dash into the floating Crystal Heart."
+    }
+  ],
+  "mechanics": [
+    {
+      "id": "mech-dash",
+      "name": "Air Dash",
+      "category": "Core",
+      "difficulty": "Beginner",
+      "introducedChapterId": "ch-1",
+      "description": "Propels Madeline a short distance in any of 8 directions. Resets upon touching the ground or a green crystal.",
+      "inputHint": "Directional Input + Dash"
+    },
+    {
+      "id": "mech-dream-block",
+      "name": "Dream Block",
+      "category": "Environmental",
+      "difficulty": "Intermediate",
+      "introducedChapterId": "ch-2",
+      "description": "Starry rectangular blocks that Madeline can dash directly through, gaining a speed boost upon exit.",
+      "inputHint": "Dash into Dream Block"
+    },
+    {
+      "id": "mech-feather",
+      "name": "Golden Feather",
+      "category": "Environmental",
+      "difficulty": "Intermediate",
+      "introducedChapterId": "ch-6",
+      "description": "Transforms Madeline into a glowing orb with free 360-degree flight for a short duration.",
+      "inputHint": "Touch Feather, steer with Directional Input"
+    },
+    {
+      "id": "mech-wavedash",
+      "name": "Wavedash",
+      "category": "Advanced Tech",
+      "difficulty": "Advanced",
+      "introducedChapterId": "ch-9",
+      "description": "Dashing diagonally down-forward into the ground and jumping immediately preserves horizontal speed while restoring your dash.",
+      "inputHint": "Jump -> Down-Forward Dash -> Jump on landing"
+    },
+    {
+      "id": "mech-wallbounce",
+      "name": "Wallbounce",
+      "category": "Advanced Tech",
+      "difficulty": "Advanced",
+      "introducedChapterId": "ch-7",
+      "description": "Dashing straight up next to a wall and jumping mid-dash launches Madeline high into the air.",
+      "inputHint": "Up Dash next to wall -> Jump"
+    },
+    {
+      "id": "mech-neutral-jump",
+      "name": "Neutral Wall Jump",
+      "category": "Advanced Tech",
+      "difficulty": "Expert",
+      "introducedChapterId": "ch-1",
+      "description": "Jumping off a wall without holding a direction, allowing Madeline to climb vertical walls without using stamina.",
+      "inputHint": "Release Direction -> Jump -> Hold back toward wall"
+    }
+  ],
+  "soundtrack": [
+    {
+      "id": "ost-first-steps",
+      "title": "First Steps",
+      "composer": "Lena Raine",
+      "chapterId": "ch-1",
+      "side": "A-Side",
+      "durationSeconds": 219,
+      "bpm": 112,
+      "mood": "Hopeful, Crisp, Determined"
+    },
+    {
+      "id": "ost-resurrections",
+      "title": "Resurrections",
+      "composer": "Lena Raine",
+      "chapterId": "ch-2",
+      "side": "A-Side",
+      "durationSeconds": 579,
+      "bpm": 120,
+      "mood": "Mysterious, Evolving, Intense"
+    },
+    {
+      "id": "ost-scattered-and-lost",
+      "title": "Scattered and Lost",
+      "composer": "Lena Raine",
+      "chapterId": "ch-3",
+      "side": "A-Side",
+      "durationSeconds": 353,
+      "bpm": 132,
+      "mood": "Anxious, Quirky, Urgent"
+    },
+    {
+      "id": "ost-confronting-myself",
+      "title": "Confronting Myself",
+      "composer": "Lena Raine",
+      "chapterId": "ch-6",
+      "side": "A-Side",
+      "durationSeconds": 247,
+      "bpm": 155,
+      "mood": "Climactic, Emotional, Driving"
+    },
+    {
+      "id": "ost-reach-for-the-summit",
+      "title": "Reach for the Summit",
+      "composer": "Lena Raine",
+      "chapterId": "ch-7",
+      "side": "A-Side",
+      "durationSeconds": 668,
+      "bpm": 138,
+      "mood": "Triumphant, Nostalgic, Soaring"
+    },
+    {
+      "id": "ost-farewell",
+      "title": "Farewell",
+      "composer": "Lena Raine",
+      "chapterId": "ch-9",
+      "side": "A-Side",
+      "durationSeconds": 518,
+      "bpm": 126,
+      "mood": "Bittersweet, Ethereal, Cathartic"
+    }
+  ]
+}
