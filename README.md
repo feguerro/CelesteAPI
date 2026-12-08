@@ -20,8 +20,8 @@ Aplicación web responsiva en español construida con **Astro** y **Tailwind CSS
 # 1. Instalar dependencias
 npm install
 
-# 2. (Opcional) Levantar CelesteAPI en otra terminal
-# cd ../CelesteAPI && npm run dev
+# 2. (Opcional) Levantar la API REST incluida en api/ en otra terminal
+# cd api && npm install && npm run dev
 
 # 3. Levantar servidor de desarrollo Astro
 npm run dev
