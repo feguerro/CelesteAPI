@@ -1,6 +1,6 @@
 import fallbackData from '../data/celesteFallback.json';
 
-export type SideType = 'A-Side' | 'B-Side' | 'C-Side';
+export type SideType = 'Cara A' | 'Cara B' | 'Cara C' | 'A-Side' | 'B-Side' | 'C-Side';
 
 export interface ChapterSide {
   side: SideType;
@@ -60,7 +60,7 @@ export interface SoundtrackTrack {
   title: string;
   composer: string;
   chapterId: string | null;
-  side: SideType | 'Menu' | 'Cutscene';
+  side: SideType | 'Menú' | 'Cinemática' | 'Menu' | 'Cutscene';
   durationSeconds: number;
   bpm: number | null;
   mood: string;
@@ -75,7 +75,16 @@ export interface CelesteBundle {
   source: 'api' | 'fallback';
 }
 
-const PORTRAIT_MAP: Record<string, string> = {
+const OFFICIAL_PORTRAIT_MAP: Record<string, string> = {
+  'char-madeline': 'https://celeste.ink/wiki/Special:FilePath/Madeline_portrait.png',
+  'char-badeline': 'https://celeste.ink/wiki/Special:FilePath/Badeline_portrait.png',
+  'char-theo': 'https://celeste.ink/wiki/Special:FilePath/Theo_portrait.png',
+  'char-granny': 'https://celeste.ink/wiki/Special:FilePath/Granny_portrait.png',
+  'char-oshiro': 'https://celeste.ink/wiki/Special:FilePath/Oshiro_portrait.png',
+  'char-bird': 'https://celeste.ink/wiki/Special:FilePath/Birdhover.png',
+};
+
+const LOCAL_PORTRAIT_MAP: Record<string, string> = {
   'char-madeline': '/images/portraits/madeline.svg',
   'char-badeline': '/images/portraits/badeline.svg',
   'char-theo': '/images/portraits/theo.svg',
@@ -101,7 +110,11 @@ async function fetchCollection<T>(endpoint: string): Promise<T[] | null> {
 }
 
 export function getPortraitUrl(character: Character): string {
-  return character.portraitUrl ?? PORTRAIT_MAP[character.id] ?? '/images/portraits/madeline.svg';
+  return character.portraitUrl ?? OFFICIAL_PORTRAIT_MAP[character.id] ?? '/images/portraits/madeline.svg';
+}
+
+export function getFallbackPortraitUrl(character: Character): string {
+  return LOCAL_PORTRAIT_MAP[character.id] ?? '/images/portraits/madeline.svg';
 }
 
 export async function getCelesteData(): Promise<CelesteBundle> {

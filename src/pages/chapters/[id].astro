@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatDuration, getCelesteData, getPortraitUrl } from '../../lib/celesteApi';
+import { formatDuration, getCelesteData, getFallbackPortraitUrl, getPortraitUrl } from '../../lib/celesteApi';
 
 export async function getStaticPaths() {
   const data = await getCelesteData();
@@ -142,8 +142,9 @@ const heartLabel = (color: 'Blue' | 'Red' | 'Gold') =>
             <li class="flex items-center gap-3 rounded-xl bg-mountain-950/60 p-3 ring-1 ring-white/10">
               <img
                 src={getPortraitUrl(char)}
+                onerror={`this.onerror=null;this.src='${getFallbackPortraitUrl(char)}';`}
                 alt={`Retrato de ${char.name}`}
-                class="h-12 w-12 shrink-0 rounded-lg border border-white/20 bg-mountain-900 object-cover"
+                class="h-12 w-12 shrink-0 rounded-lg border border-white/20 bg-mountain-900 object-contain p-0.5"
               />
               <div class="min-w-0">
                 <div class="flex items-center justify-between gap-2">

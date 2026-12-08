@@ -13,19 +13,19 @@
       "themeColor": "#4A90E2",
       "sides": [
         {
-          "side": "A-Side",
+          "side": "Cara A",
           "crystalHeartName": "Corazón Azul de Ciudad Olvidada",
           "crystalHeartColor": "Blue",
           "unlockedBy": "Resuelve el acertijo de secuencia de colores del satélite y los pájaros."
         },
         {
-          "side": "B-Side",
+          "side": "Cara B",
           "crystalHeartName": "Sever the Skyline",
           "crystalHeartColor": "Red",
           "unlockedBy": "Consigue la Cinta de Casete en Ciudad Olvidada (Cara A)."
         },
         {
-          "side": "C-Side",
+          "side": "Cara C",
           "crystalHeartName": "Corazón Dorado de Ciudad Olvidada",
           "crystalHeartColor": "Gold",
           "unlockedBy": "Completa todas las Caras B para desbloquear las Caras C."
@@ -45,19 +45,19 @@
       "themeColor": "#5B4B8A",
       "sides": [
         {
-          "side": "A-Side",
+          "side": "Cara A",
           "crystalHeartName": "Corazón Azul de Resurrecciones",
           "crystalHeartColor": "Blue",
           "unlockedBy": "Usa el truco de impulso en bloque de sueño antes de despertar."
         },
         {
-          "side": "B-Side",
+          "side": "Cara B",
           "crystalHeartName": "Black Moonrise",
           "crystalHeartColor": "Red",
           "unlockedBy": "Consigue la Cinta de Casete en Lugar Antiguo (Cara A)."
         },
         {
-          "side": "C-Side",
+          "side": "Cara C",
           "crystalHeartName": "Corazón Dorado de Lugar Antiguo",
           "crystalHeartColor": "Gold",
           "unlockedBy": "Completa todas las Caras B para desbloquear las Caras C."
@@ -77,19 +77,19 @@
       "themeColor": "#C0392B",
       "sides": [
         {
-          "side": "A-Side",
+          "side": "Cara A",
           "crystalHeartName": "Corazón Azul de Dispersa y Perdida",
           "crystalHeartColor": "Blue",
           "unlockedBy": "Oculto tras bloques rompibles en el techo de la Suite Presidencial."
         },
         {
-          "side": "B-Side",
+          "side": "Cara B",
           "crystalHeartName": "Good Karma",
           "crystalHeartColor": "Red",
           "unlockedBy": "Consigue la Cinta de Casete en Resort Celestial (Cara A)."
         },
         {
-          "side": "C-Side",
+          "side": "Cara C",
           "crystalHeartName": "Corazón Dorado de Resort Celestial",
           "crystalHeartColor": "Gold",
           "unlockedBy": "Completa todas las Caras B para desbloquear las Caras C."
@@ -109,19 +109,19 @@
       "themeColor": "#E67E22",
       "sides": [
         {
-          "side": "A-Side",
+          "side": "Cara A",
           "crystalHeartName": "Corazón Azul de Cresta Dorada",
           "crystalHeartColor": "Blue",
           "unlockedBy": "Agáchate sobre el bloque blanco al final de la sala secreta (homenaje a SMB3)."
         },
         {
-          "side": "B-Side",
+          "side": "Cara B",
           "crystalHeartName": "Golden Feather",
           "crystalHeartColor": "Red",
           "unlockedBy": "Consigue la Cinta de Casete en Cresta Dorada (Cara A)."
         },
         {
-          "side": "C-Side",
+          "side": "Cara C",
           "crystalHeartName": "Corazón Dorado de Cresta Dorada",
           "crystalHeartColor": "Gold",
           "unlockedBy": "Completa todas las Caras B para desbloquear las Caras C."
@@ -141,19 +141,19 @@
       "themeColor": "#8E44AD",
       "sides": [
         {
-          "side": "A-Side",
+          "side": "Cara A",
           "crystalHeartName": "Corazón Azul de Silencio y Caída",
           "crystalHeartColor": "Blue",
           "unlockedBy": "Encuentra el camino oculto en las profundidades del espejo."
         },
         {
-          "side": "B-Side",
+          "side": "Cara B",
           "crystalHeartName": "Mirror Magic",
           "crystalHeartColor": "Red",
           "unlockedBy": "Consigue la Cinta de Casete en Templo del Espejo (Cara A)."
         },
         {
-          "side": "C-Side",
+          "side": "Cara C",
           "crystalHeartName": "Corazón Dorado de Templo del Espejo",
           "crystalHeartColor": "Gold",
           "unlockedBy": "Completa todas las Caras B para desbloquear las Caras C."
@@ -173,19 +173,19 @@
       "themeColor": "#2C3E50",
       "sides": [
         {
-          "side": "A-Side",
+          "side": "Cara A",
           "crystalHeartName": "Corazón Azul de Reflexión",
           "crystalHeartColor": "Blue",
           "unlockedBy": "Iguala los colores de las antorchas al patrón del satélite de Ciudad Olvidada."
         },
         {
-          "side": "B-Side",
+          "side": "Cara B",
           "crystalHeartName": "Center of the Earth",
           "crystalHeartColor": "Red",
           "unlockedBy": "Consigue la Cinta de Casete en Reflexión (Cara A)."
         },
         {
-          "side": "C-Side",
+          "side": "Cara C",
           "crystalHeartName": "Corazón Dorado de Reflexión",
           "crystalHeartColor": "Gold",
           "unlockedBy": "Completa todas las Caras B para desbloquear las Caras C."
@@ -205,19 +205,19 @@
       "themeColor": "#E84393",
       "sides": [
         {
-          "side": "A-Side",
+          "side": "Cara A",
           "crystalHeartName": "Corazón Azul de La Cima",
           "crystalHeartColor": "Blue",
           "unlockedBy": "Reúne las 6 gemas ocultas a lo largo del ascenso a La Cima."
         },
         {
-          "side": "B-Side",
+          "side": "Cara B",
           "crystalHeartName": "No More Running",
           "crystalHeartColor": "Red",
           "unlockedBy": "Consigue la Cinta de Casete en La Cima (Cara A)."
         },
         {
-          "side": "C-Side",
+          "side": "Cara C",
           "crystalHeartName": "Corazón Dorado de La Cima",
           "crystalHeartColor": "Gold",
           "unlockedBy": "Completa todas las Caras B para desbloquear las Caras C."
@@ -237,19 +237,19 @@
       "themeColor": "#D35400",
       "sides": [
         {
-          "side": "A-Side",
+          "side": "Cara A",
           "crystalHeartName": "Corazón de la Montaña",
           "crystalHeartColor": "Blue",
           "unlockedBy": "Alcanza la cámara del núcleo al final del Capítulo 8 (Cara A)."
         },
         {
-          "side": "B-Side",
+          "side": "Cara B",
           "crystalHeartName": "Say Goodbye",
           "crystalHeartColor": "Red",
           "unlockedBy": "Consigue la Cinta de Casete en El Núcleo (Cara A)."
         },
         {
-          "side": "C-Side",
+          "side": "Cara C",
           "crystalHeartName": "Corazón Dorado de El Núcleo",
           "crystalHeartColor": "Gold",
           "unlockedBy": "Completa todas las Caras B para desbloquear las Caras C."
@@ -269,7 +269,7 @@
       "themeColor": "#00CEC9",
       "sides": [
         {
-          "side": "A-Side",
+          "side": "Cara A",
           "crystalHeartName": "Despedida (Fresa Lunar)",
           "crystalHeartColor": "Blue",
           "unlockedBy": "Completa la pantalla final de Despedida."
@@ -284,7 +284,7 @@
       "role": "Protagonista",
       "playable": true,
       "debutChapterId": "ch-1",
-      "portraitUrl": "/images/portraits/madeline.svg",
+      "portraitUrl": "https://celeste.ink/wiki/Special:FilePath/Madeline_portrait.png",
       "description": "Una joven que escala la Montaña Celeste mientras enfrenta su ansiedad, depresión y dudas internas.",
       "abilities": ["Impulso en 8 direcciones", "Escalada en muros", "Doble impulso (con Badeline)"],
       "iconicQuote": "Puedo lograrlo."
@@ -295,7 +295,7 @@
       "role": "Antagonista",
       "playable": false,
       "debutChapterId": "ch-2",
-      "portraitUrl": "/images/portraits/badeline.svg",
+      "portraitUrl": "https://celeste.ink/wiki/Special:FilePath/Badeline_portrait.png",
       "description": "La manifestación física de la ansiedad y el miedo pragmático de Madeline, quien luego se convierte en su aliada.",
       "abilities": ["Rayos láser", "Orbes de sombra", "Impulso doble"],
       "iconicQuote": "No eres una alpinista."
@@ -306,7 +306,7 @@
       "role": "Aliado",
       "playable": false,
       "debutChapterId": "ch-1",
-      "portraitUrl": "/images/portraits/theo.svg",
+      "portraitUrl": "https://celeste.ink/wiki/Special:FilePath/Theo_portrait.png",
       "description": "Un amigable viajero y fotógrafo de Seattle que ayuda a Madeline a respirar durante los ataques de pánico.",
       "abilities": ["Técnica de respiración de la pluma", "Fotografía InstaPix"],
       "iconicQuote": "Solo imagina una pluma flotando frente a ti."
@@ -317,7 +317,7 @@
       "role": "Mentora",
       "playable": false,
       "debutChapterId": "ch-1",
-      "portraitUrl": "/images/portraits/granny.svg",
+      "portraitUrl": "https://celeste.ink/wiki/Special:FilePath/Granny_portrait.png",
       "description": "Una anciana que vive al pie de la Montaña Celeste y ofrece sabiduría críptica y aliento.",
       "abilities": ["Sabiduría de la montaña", "Humor mordaz"],
       "iconicQuote": "Es curioso cómo nos encariñamos con la lucha."
@@ -328,7 +328,7 @@
       "role": "NPC",
       "playable": false,
       "debutChapterId": "ch-3",
-      "portraitUrl": "/images/portraits/oshiro.svg",
+      "portraitUrl": "https://celeste.ink/wiki/Special:FilePath/Oshiro_portrait.png",
       "description": "El conserje espectral del Resort Celestial, aferrado desesperadamente a la gloria pasada del hotel.",
       "abilities": ["Embestida espectral", "Invocación de polvo"],
       "iconicQuote": "¡Bienvenidos al Resort Celestial!"
@@ -339,7 +339,7 @@
       "role": "Mentora",
       "playable": false,
       "debutChapterId": "ch-1",
-      "portraitUrl": "/images/portraits/bird.svg",
+      "portraitUrl": "https://celeste.ink/wiki/Special:FilePath/Birdhover.png",
       "description": "Un pequeño pájaro azul que guía a Madeline a través de mecánicas clave como el impulso y el wavedash.",
       "abilities": ["Vuelo", "Guía de impulso"],
       "iconicQuote": "¡Pío!"
@@ -463,7 +463,7 @@
       "title": "First Steps",
       "composer": "Lena Raine",
       "chapterId": "ch-1",
-      "side": "A-Side",
+      "side": "Cara A",
       "durationSeconds": 219,
       "bpm": 112,
       "mood": "Esperanzador, Nítido, Decidido"
@@ -473,7 +473,7 @@
       "title": "Resurrections",
       "composer": "Lena Raine",
       "chapterId": "ch-2",
-      "side": "A-Side",
+      "side": "Cara A",
       "durationSeconds": 579,
       "bpm": 120,
       "mood": "Misterioso, Evolutivo, Intenso"
@@ -483,7 +483,7 @@
       "title": "Scattered and Lost",
       "composer": "Lena Raine",
       "chapterId": "ch-3",
-      "side": "A-Side",
+      "side": "Cara A",
       "durationSeconds": 353,
       "bpm": 132,
       "mood": "Ansioso, Excéntrico, Urgente"
@@ -493,7 +493,7 @@
       "title": "Confronting Myself",
       "composer": "Lena Raine",
       "chapterId": "ch-6",
-      "side": "A-Side",
+      "side": "Cara A",
       "durationSeconds": 247,
       "bpm": 155,
       "mood": "Climático, Emotivo, Arrollador"
@@ -503,7 +503,7 @@
       "title": "Reach for the Summit",
       "composer": "Lena Raine",
       "chapterId": "ch-7",
-      "side": "A-Side",
+      "side": "Cara A",
       "durationSeconds": 668,
       "bpm": 138,
       "mood": "Triunfal, Nostálgico, Épico"
@@ -513,7 +513,7 @@
       "title": "Farewell",
       "composer": "Lena Raine",
       "chapterId": "ch-9",
-      "side": "A-Side",
+      "side": "Cara A",
       "durationSeconds": 518,
       "bpm": 126,
       "mood": "Agridulce, Etéreo, Catártico"

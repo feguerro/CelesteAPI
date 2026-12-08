@@ -1,7 +1,7 @@
 ---
 import ChapterCard from '../components/ChapterCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { formatDuration, getCelesteData, getPortraitUrl } from '../lib/celesteApi';
+import { formatDuration, getCelesteData, getFallbackPortraitUrl, getPortraitUrl } from '../lib/celesteApi';
 
 const data = await getCelesteData();
 const totalStrawberries = data.chapters.reduce((sum, ch) => sum + ch.redStrawberries, 0);
@@ -104,8 +104,9 @@ const featuredTracks = data.soundtrack.slice(0, 3);
         >
           <img
             src={getPortraitUrl(char)}
+            onerror={`this.onerror=null;this.src='${getFallbackPortraitUrl(char)}';`}
             alt={`Retrato de ${char.name}`}
-            class="h-16 w-16 rounded-xl border-2 border-white/20 bg-mountain-950 object-cover shadow-md transition group-hover:scale-105"
+            class="h-16 w-16 rounded-xl border-2 border-white/20 bg-mountain-950 object-contain p-1 shadow-md transition group-hover:scale-105"
           />
           <p class="mt-3 font-display text-sm font-bold text-frost-50">{char.name}</p>
           <p class="text-[11px] text-frost-400">{char.role}</p>
@@ -150,7 +151,7 @@ const featuredTracks = data.soundtrack.slice(0, 3);
           </a>
         </div>
         <p class="mt-2 text-sm text-frost-400">
-          Desde el impulso básico en 8 direcciones hasta técnicas de speedrun como Wavedash y Wallbounce.
+          Desde el impulso básico en 8 direcciones hasta técnicas avanzadas de contrarreloj como el Impulso Ondulado y el Rebote en Muro.
         </p>
 
         <div class="mt-5 flex flex-wrap gap-2">
