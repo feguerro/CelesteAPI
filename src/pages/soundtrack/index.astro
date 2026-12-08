@@ -9,18 +9,18 @@ const totalSeconds = data.soundtrack.reduce((sum, t) => sum + t.durationSeconds,
 ---
 
 <BaseLayout
-  title="Soundtrack"
-  description="Explore Celeste's soundtrack by Lena Raine with BPM, duration, mood, and chapter links."
+  title="Música"
+  description="Explora la banda sonora de Celeste por Lena Raine con BPM, duración, ambiente y enlaces a cada capítulo."
   dataSource={data.source}
 >
   <header class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
     <div>
-      <p class="text-xs font-semibold tracking-wider text-dash-400 uppercase">Music & OST</p>
+      <p class="text-xs font-semibold tracking-wider text-dash-400 uppercase">Música y OST</p>
       <h1 class="mt-1 font-display text-3xl font-bold tracking-tight text-frost-50 sm:text-4xl">
-        Celeste Original Soundtrack
+        Banda Sonora Original de Celeste
       </h1>
       <p class="mt-2 max-w-2xl text-sm text-frost-400">
-        {data.soundtrack.length} featured tracks by Lena Raine ({formatDuration(totalSeconds)} total). Search by title or mood, or filter by tempo.
+        {data.soundtrack.length} temas destacados compuestos por Lena Raine ({formatDuration(totalSeconds)} en total). Busca por título o ambiente, o filtra por ritmo.
       </p>
     </div>
 
@@ -28,17 +28,17 @@ const totalSeconds = data.soundtrack.reduce((sum, t) => sum + t.durationSeconds,
       <input
         id="ost-search"
         type="search"
-        placeholder="Search title or mood..."
+        placeholder="Buscar título o ambiente..."
         class="w-full rounded-xl border border-white/15 bg-mountain-900 px-4 py-2.5 text-sm text-frost-50 placeholder:text-frost-400 focus:border-dash-400 focus:outline-none sm:w-60"
       />
       <select
         id="ost-tempo-filter"
-        aria-label="Filter tracks by tempo"
+        aria-label="Filtrar pistas por tempo"
         class="rounded-xl border border-white/15 bg-mountain-900 px-3.5 py-2.5 text-sm text-frost-50 focus:border-dash-400 focus:outline-none"
       >
-        <option value="all">All Tempos</option>
-        <option value="chill">Steady (&lt; 125 BPM)</option>
-        <option value="driving">Energetic (125+ BPM)</option>
+        <option value="all">Todos los Ritmos</option>
+        <option value="chill">Sereno (&lt; 125 BPM)</option>
+        <option value="driving">Enérgico (125+ BPM)</option>
       </select>
     </div>
   </header>
@@ -65,7 +65,7 @@ const totalSeconds = data.soundtrack.reduce((sum, t) => sum + t.durationSeconds,
                 </span>
               </div>
               <p class="mt-1 text-xs text-frost-400">
-                {track.composer} · Mood: <span class="text-frost-200">{track.mood}</span>
+                {track.composer} · Ambiente: <span class="text-frost-200">{track.mood}</span>
               </p>
             </div>
           </div>
@@ -85,7 +85,7 @@ const totalSeconds = data.soundtrack.reduce((sum, t) => sum + t.durationSeconds,
                 href={`/chapters/${chapter.id}`}
                 class="rounded-xl bg-dash-400/15 px-3.5 py-2 text-xs font-semibold text-dash-400 transition hover:bg-dash-400/25"
               >
-                Ch {chapter.number}: {chapter.name} →
+                Cap {chapter.number}: {chapter.name} →
               </a>
             )}
           </div>
@@ -96,8 +96,8 @@ const totalSeconds = data.soundtrack.reduce((sum, t) => sum + t.durationSeconds,
 
   <div id="ost-empty" class="mt-8 hidden">
     <EmptyState
-      title="No tracks found"
-      message="No soundtrack entries matched your search or tempo filter."
+      title="No se encontraron pistas"
+      message="Ninguna pista coincide con tu búsqueda o filtro de ritmo."
       resetId="ost-reset-btn"
     />
   </div>

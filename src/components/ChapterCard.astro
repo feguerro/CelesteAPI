@@ -25,7 +25,7 @@ const { chapter } = Astro.props;
   <div>
     <div class="flex items-center justify-between gap-3">
       <span class="rounded-lg bg-white/5 px-2.5 py-1 font-mono text-xs font-semibold text-frost-200 ring-1 ring-white/10">
-        CH {String(chapter.number).padStart(2, '0')}
+        CAP {String(chapter.number).padStart(2, '0')}
       </span>
       <span class="inline-flex items-center gap-1.5 text-xs font-medium text-strawberry-500">
         <span>🍓</span>
@@ -46,22 +46,22 @@ const { chapter } = Astro.props;
     <div class="flex flex-wrap gap-1.5">
       {chapter.hasBSide && (
         <span class="rounded-md bg-strawberry-500/15 px-2 py-0.5 text-[11px] font-medium text-strawberry-500 ring-1 ring-strawberry-500/25">
-          B-Side
+          Cara B
         </span>
       )}
       {chapter.hasCSide && (
         <span class="rounded-md bg-golden-400/15 px-2 py-0.5 text-[11px] font-medium text-golden-400 ring-1 ring-golden-400/25">
-          C-Side
+          Cara C
         </span>
       )}
       {!chapter.hasBSide && (
         <span class="rounded-md bg-dash-400/15 px-2 py-0.5 text-[11px] font-medium text-dash-400 ring-1 ring-dash-400/25">
-          Epilogue
+          Epílogo
         </span>
       )}
     </div>
     <span class="text-xs font-semibold text-dash-400 transition-transform duration-200 group-hover:translate-x-1">
-      Explore →
+      Explorar →
     </span>
   </div>
 </a>

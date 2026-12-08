@@ -26,9 +26,10 @@ export interface Chapter {
 export interface Character {
   id: string;
   name: string;
-  role: 'Protagonist' | 'Antagonist' | 'Ally' | 'Mentor' | 'NPC';
+  role: string;
   playable: boolean;
   debutChapterId: string;
+  portraitUrl?: string;
   description: string;
   abilities: string[];
   iconicQuote: string;
@@ -37,9 +38,9 @@ export interface Character {
 export interface Collectible {
   id: string;
   name: string;
-  category: 'Strawberry' | 'Heart' | 'Cassette' | 'Special';
+  category: string;
   chapterId: string | null;
-  rarity: 'Common' | 'Uncommon' | 'Rare' | 'Legendary';
+  rarity: string;
   description: string;
   unlockRequirement: string;
 }
@@ -47,8 +48,8 @@ export interface Collectible {
 export interface Mechanic {
   id: string;
   name: string;
-  category: 'Core' | 'Environmental' | 'Advanced Tech';
-  difficulty: 'Beginner' | 'Intermediate' | 'Advanced' | 'Expert';
+  category: string;
+  difficulty: string;
   introducedChapterId: string;
   description: string;
   inputHint: string;
@@ -74,6 +75,15 @@ export interface CelesteBundle {
   source: 'api' | 'fallback';
 }
 
+const PORTRAIT_MAP: Record<string, string> = {
+  'char-madeline': '/images/portraits/madeline.svg',
+  'char-badeline': '/images/portraits/badeline.svg',
+  'char-theo': '/images/portraits/theo.svg',
+  'char-granny': '/images/portraits/granny.svg',
+  'char-oshiro': '/images/portraits/oshiro.svg',
+  'char-bird': '/images/portraits/bird.svg',
+};
+
 const API_BASE = import.meta.env.CELESTE_API_URL ?? 'http://localhost:3000/api/v1';
 
 async function fetchCollection<T>(endpoint: string): Promise<T[] | null> {
@@ -90,6 +100,10 @@ async function fetchCollection<T>(endpoint: string): Promise<T[] | null> {
   }
 }
 
+export function getPortraitUrl(character: Character): string {
+  return character.portraitUrl ?? PORTRAIT_MAP[character.id] ?? '/images/portraits/madeline.svg';
+}
+
 export async function getCelesteData(): Promise<CelesteBundle> {
   const [chapters, characters, collectibles, mechanics, soundtrack] = await Promise.all([
     fetchCollection<Chapter>('/chapters'),
@@ -102,9 +116,14 @@ export async function getCelesteData(): Promise<CelesteBundle> {
   const allFromApi = chapters && characters && collectibles && mechanics && soundtrack;
 
   if (allFromApi) {
+    // Usamos el mapa local de retratos si la API no lo incluye aún
+    const enrichedChars = characters.map((char) => ({
+      ...char,
+      portraitUrl: getPortraitUrl(char),
+    }));
     return {
       chapters,
-      characters,
+      characters: enrichedChars,
       collectibles,
       mechanics,
       soundtrack,

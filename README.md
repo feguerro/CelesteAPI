@@ -1,33 +1,33 @@
-# Celeste Mountain Compendium (`AstroCeleste`)
+# Compendio de la Montaña Celeste (`AstroCeleste`)
 
-A responsive web application built with **Astro** and **Tailwind CSS v4** that explores the world of **Celeste** — chapters, A/B/C-Sides, Crystal Hearts, characters, Lena Raine's soundtrack, collectibles, and movement mechanics — powered by **CelesteAPI** with an automatic local snapshot fallback.
+Aplicación web responsiva en español construida con **Astro** y **Tailwind CSS v4**, enfocada en el universo de **Celeste** — capítulos, Caras A/B/C, Corazones de Cristal, personajes con retratos de diálogo pixel-art, banda sonora de Lena Raine, coleccionables y mecánicas de movimiento — conectada a **CelesteAPI** con respaldo local automático.
 
-## Features
+## Características
 
-- **6 Navigable Pages + Dynamic Routes**:
-  - `/` — Summit overview, mountain stats, featured chapters, soundtrack & tech highlights
-  - `/chapters` — Full chapter catalog with live search and B-Side/C-Side filtering
-  - `/chapters/[id]` — Dynamic chapter detail page with A/B/C-Side Crystal Hearts and interconnected Soundtrack, Characters, and Mechanics panels
-  - `/characters` — Character directory with role filters and debut chapter links
-  - `/soundtrack` — Lena Raine OST catalog with tempo/mood filters and chapter links
-  - `/mechanics` — Movement tech (Wavedash, Wallbounce, Neutral Jump, etc.) + Collectibles guide
-- **Tailwind CSS v4 Native Setup**: Uses `@import "tailwindcss";` and `@theme` design tokens in `src/styles/global.css`.
-- **CelesteAPI Integration**: Fetches live data from `CELESTE_API_URL` (defaults to `http://localhost:3000/api/v1`) and gracefully falls back to `src/data/celesteFallback.json` if the API server is offline.
+- **6 Páginas Navegables + Rutas Dinámicas**:
+  - `/` — Vista general de La Cima, estadísticas, capítulos destacados, retratos del elenco y música
+  - `/chapters` — Catálogo de capítulos con buscador en vivo y filtros por Cara B / Cara C
+  - `/chapters/[id]` — Detalle dinámico por capítulo con Corazones de Cristal y paneles interconectados de Banda Sonora, Personajes que debutan y Mecánicas
+  - `/characters` — Directorio de personajes con **cuadritos de retrato pixel-art estilo diálogo**, filtros por rol y enlace a su capítulo de debut
+  - `/soundtrack` — Banda sonora original de Lena Raine con filtros por ritmo (BPM), búsqueda por ambiente y enlace al capítulo
+  - `/mechanics` — Guía de mecánicas y técnicas avanzadas + coleccionables con filtro por dificultad
+- **Tailwind CSS v4 Nativo**: Usa `@import "tailwindcss";` y `@theme` en `src/styles/global.css`.
+- **Integración con CelesteAPI**: Consume `CELESTE_API_URL` (`http://localhost:3000/api/v1`) y usa `src/data/celesteFallback.json` como respaldo si la API no está levantada.
 
-## Installation & Local Development
+## Instalación y Uso Local
 
 ```bash
-# 1. Install dependencies
+# 1. Instalar dependencias
 npm install
 
-# 2. (Optional) Start CelesteAPI in another terminal so live API data is used
+# 2. (Opcional) Levantar CelesteAPI en otra terminal
 # cd ../CelesteAPI && npm run dev
 
-# 3. Start Astro dev server
+# 3. Levantar servidor de desarrollo Astro
 npm run dev
 ```
 
-## Production Build
+## Compilación para Producción
 
 ```bash
 npm run build

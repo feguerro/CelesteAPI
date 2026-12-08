@@ -9,18 +9,18 @@ const sortedChapters = [...data.chapters].sort((a, b) => a.number - b.number);
 ---
 
 <BaseLayout
-  title="Chapters"
-  description="Browse all Celeste Mountain chapters, A/B/C-Sides, and strawberry counts."
+  title="Capítulos"
+  description="Explora todos los capítulos de la Montaña Celeste, Caras A/B/C y fresas rojas."
   dataSource={data.source}
 >
   <header class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
     <div>
-      <p class="text-xs font-semibold tracking-wider text-dash-400 uppercase">Levels & Sides</p>
+      <p class="text-xs font-semibold tracking-wider text-dash-400 uppercase">Niveles y Caras</p>
       <h1 class="mt-1 font-display text-3xl font-bold tracking-tight text-frost-50 sm:text-4xl">
-        Celeste Mountain Chapters
+        Capítulos de la Montaña Celeste
       </h1>
       <p class="mt-2 max-w-2xl text-sm text-frost-400">
-        Filter by B-Side/C-Side availability or search by chapter name. Click any chapter for its Crystal Hearts, soundtrack, and debut characters.
+        Filtra por disponibilidad de Cara B o Cara C, o busca por nombre. Haz clic en cualquier capítulo para ver sus Corazones de Cristal, música y personajes.
       </p>
     </div>
 
@@ -28,18 +28,18 @@ const sortedChapters = [...data.chapters].sort((a, b) => a.number - b.number);
       <input
         id="chapter-search"
         type="search"
-        placeholder="Search chapters..."
+        placeholder="Buscar capítulos..."
         class="w-full rounded-xl border border-white/15 bg-mountain-900 px-4 py-2.5 text-sm text-frost-50 placeholder:text-frost-400 focus:border-dash-400 focus:outline-none sm:w-60"
       />
       <select
         id="chapter-side-filter"
-        aria-label="Filter chapters by side"
+        aria-label="Filtrar capítulos por cara"
         class="rounded-xl border border-white/15 bg-mountain-900 px-3.5 py-2.5 text-sm text-frost-50 focus:border-dash-400 focus:outline-none"
       >
-        <option value="all">All Chapters</option>
-        <option value="bside">Has B-Side</option>
-        <option value="cside">Has C-Side</option>
-        <option value="epilogue">Epilogue Only</option>
+        <option value="all">Todos los Capítulos</option>
+        <option value="bside">Tiene Cara B</option>
+        <option value="cside">Tiene Cara C</option>
+        <option value="epilogue">Solo Epílogo</option>
       </select>
     </div>
   </header>
@@ -52,8 +52,8 @@ const sortedChapters = [...data.chapters].sort((a, b) => a.number - b.number);
 
   <div id="chapters-empty" class="mt-8 hidden">
     <EmptyState
-      title="No matching chapters found"
-      message="No chapters matched your search or side filter."
+      title="No se encontraron capítulos"
+      message="Ningún capítulo coincide con tu búsqueda o filtro seleccionado."
       resetId="chapters-reset-btn"
     />
   </div>

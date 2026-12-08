@@ -1,7 +1,7 @@
 ---
 import ChapterCard from '../components/ChapterCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { formatDuration, getCelesteData } from '../lib/celesteApi';
+import { formatDuration, getCelesteData, getPortraitUrl } from '../lib/celesteApi';
 
 const data = await getCelesteData();
 const totalStrawberries = data.chapters.reduce((sum, ch) => sum + ch.redStrawberries, 0);
@@ -9,18 +9,18 @@ const featuredChapters = data.chapters.slice(0, 3);
 const featuredTracks = data.soundtrack.slice(0, 3);
 ---
 
-<BaseLayout title="Summit" dataSource={data.source}>
+<BaseLayout title="La Cima" dataSource={data.source}>
   <!-- Hero -->
   <section class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-mountain-900 via-mountain-900/90 to-mountain-800/80 px-6 py-12 sm:px-10 sm:py-16 lg:px-14">
     <div class="max-w-3xl">
       <div class="inline-flex items-center gap-2 rounded-full border border-dash-400/30 bg-dash-400/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-dash-400 uppercase">
-        <span>Celeste Mountain Compendium</span>
+        <span>Compendio de la Montaña Celeste</span>
       </div>
       <h1 class="mt-5 font-display text-4xl font-bold tracking-tight text-frost-50 sm:text-5xl lg:text-6xl">
-        Climb every ridge. <span class="bg-gradient-to-r from-dash-400 via-badeline-400 to-strawberry-500 bg-clip-text text-transparent">Master every dash.</span>
+        Escala cada cresta. <span class="bg-gradient-to-r from-dash-400 via-badeline-400 to-strawberry-500 bg-clip-text text-transparent">Domina cada impulso.</span>
       </h1>
       <p class="mt-5 max-w-2xl text-base leading-relaxed text-frost-200 sm:text-lg">
-        Explore all 9 chapters of Celeste Mountain, discover A/B/C-Side Crystal Hearts, meet the cast, study Lena Raine’s soundtrack, and learn advanced movement tech.
+        Explora los 9 capítulos de la Montaña Celeste, descubre los Corazones de Cristal de las Caras A, B y C, conoce al elenco, escucha la banda sonora de Lena Raine y aprende técnicas avanzadas de movimiento.
       </p>
 
       <div class="mt-8 flex flex-wrap gap-3">
@@ -28,52 +28,52 @@ const featuredTracks = data.soundtrack.slice(0, 3);
           href="/chapters"
           class="inline-flex items-center gap-2 rounded-xl bg-strawberry-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-strawberry-500/25 transition hover:bg-strawberry-600"
         >
-          Browse Chapters
+          Explorar Capítulos
           <span>→</span>
         </a>
         <a
           href="/soundtrack"
           class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-frost-50 transition hover:bg-white/10"
         >
-          Listen & Explore OST
+          Explorar Banda Sonora
         </a>
       </div>
     </div>
 
-    <!-- Stats Grid -->
+    <!-- Cuadrícula de Estadísticas -->
     <div class="mt-12 grid grid-cols-2 gap-4 border-t border-white/10 pt-8 sm:grid-cols-4">
       <div class="rounded-2xl bg-mountain-950/60 p-4 ring-1 ring-white/10">
-        <p class="text-xs font-medium text-frost-400 uppercase">Chapters</p>
+        <p class="text-xs font-medium text-frost-400 uppercase">Capítulos</p>
         <p class="mt-1 font-display text-2xl font-bold text-frost-50">{data.chapters.length}</p>
       </div>
       <div class="rounded-2xl bg-mountain-950/60 p-4 ring-1 ring-white/10">
-        <p class="text-xs font-medium text-frost-400 uppercase">Red Berries</p>
+        <p class="text-xs font-medium text-frost-400 uppercase">Fresas Rojas</p>
         <p class="mt-1 font-display text-2xl font-bold text-strawberry-500">{totalStrawberries}</p>
       </div>
       <div class="rounded-2xl bg-mountain-950/60 p-4 ring-1 ring-white/10">
-        <p class="text-xs font-medium text-frost-400 uppercase">Characters</p>
+        <p class="text-xs font-medium text-frost-400 uppercase">Personajes</p>
         <p class="mt-1 font-display text-2xl font-bold text-badeline-400">{data.characters.length}</p>
       </div>
       <div class="rounded-2xl bg-mountain-950/60 p-4 ring-1 ring-white/10">
-        <p class="text-xs font-medium text-frost-400 uppercase">OST Tracks</p>
+        <p class="text-xs font-medium text-frost-400 uppercase">Temas OST</p>
         <p class="mt-1 font-display text-2xl font-bold text-dash-400">{data.soundtrack.length}</p>
       </div>
     </div>
   </section>
 
-  <!-- Featured Chapters -->
+  <!-- Capítulos Destacados -->
   <section class="mt-14">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
         <h2 class="font-display text-2xl font-bold tracking-tight text-frost-50 sm:text-3xl">
-          Featured Chapters
+          Capítulos Destacados
         </h2>
         <p class="mt-1 text-sm text-frost-400">
-          Select any chapter to inspect its Crystal Hearts, soundtrack, and characters.
+          Selecciona cualquier capítulo para ver sus Corazones de Cristal, banda sonora y personajes.
         </p>
       </div>
       <a href="/chapters" class="text-sm font-semibold text-dash-400 transition hover:text-frost-50">
-        View all {data.chapters.length} chapters →
+        Ver los {data.chapters.length} capítulos →
       </a>
     </div>
 
@@ -84,13 +84,43 @@ const featuredTracks = data.soundtrack.slice(0, 3);
     </div>
   </section>
 
-  <!-- Interconnected Sections: Soundtrack + Cast + Mechanics -->
-  <section class="mt-16 grid gap-6 lg:grid-cols-2">
+  <!-- Vista rápida de Personajes con cuadritos -->
+  <section class="mt-14">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="font-display text-2xl font-bold tracking-tight text-frost-50">Elenco de la Montaña</h2>
+        <p class="mt-1 text-sm text-frost-400">Retratos de diálogo estilo pixel-art de cada personaje.</p>
+      </div>
+      <a href="/characters" class="text-sm font-semibold text-badeline-400 hover:underline">
+        Ver todos los personajes →
+      </a>
+    </div>
+
+    <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      {data.characters.map((char) => (
+        <a
+          href="/characters"
+          class="group flex flex-col items-center rounded-2xl border border-white/10 bg-mountain-900/75 p-4 text-center transition hover:-translate-y-1 hover:border-badeline-400/40"
+        >
+          <img
+            src={getPortraitUrl(char)}
+            alt={`Retrato de ${char.name}`}
+            class="h-16 w-16 rounded-xl border-2 border-white/20 bg-mountain-950 object-cover shadow-md transition group-hover:scale-105"
+          />
+          <p class="mt-3 font-display text-sm font-bold text-frost-50">{char.name}</p>
+          <p class="text-[11px] text-frost-400">{char.role}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Secciones interconectadas: Música + Mecánicas -->
+  <section class="mt-14 grid gap-6 lg:grid-cols-2">
     <div class="rounded-2xl border border-white/10 bg-mountain-900/70 p-6 sm:p-8">
       <div class="flex items-center justify-between gap-4">
-        <h2 class="font-display text-xl font-bold text-frost-50">Soundtrack Highlights</h2>
+        <h2 class="font-display text-xl font-bold text-frost-50">Música Destacada</h2>
         <a href="/soundtrack" class="text-xs font-semibold text-dash-400 hover:underline">
-          All tracks →
+          Ver toda la OST →
         </a>
       </div>
       <ul class="mt-5 divide-y divide-white/10">
@@ -114,13 +144,13 @@ const featuredTracks = data.soundtrack.slice(0, 3);
     <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-mountain-900/70 p-6 sm:p-8">
       <div>
         <div class="flex items-center justify-between gap-4">
-          <h2 class="font-display text-xl font-bold text-frost-50">Movement & Collectibles</h2>
+          <h2 class="font-display text-xl font-bold text-frost-50">Movimiento y Coleccionables</h2>
           <a href="/mechanics" class="text-xs font-semibold text-dash-400 hover:underline">
-            Tech guide →
+            Guía técnica →
           </a>
         </div>
         <p class="mt-2 text-sm text-frost-400">
-          From basic 8-directional dashes to speedrun tech like Wavedashes and Wallbounces.
+          Desde el impulso básico en 8 direcciones hasta técnicas de speedrun como Wavedash y Wallbounce.
         </p>
 
         <div class="mt-5 flex flex-wrap gap-2">
@@ -136,9 +166,9 @@ const featuredTracks = data.soundtrack.slice(0, 3);
       </div>
 
       <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-5">
-        <span class="text-xs text-frost-400">Meet Madeline, Badeline, Theo & more</span>
+        <span class="text-xs text-frost-400">Conoce a Madeline, Badeline, Theo y más</span>
         <a href="/characters" class="text-sm font-semibold text-badeline-400 hover:underline">
-          Explore Characters →
+          Explorar Personajes →
         </a>
       </div>
     </div>

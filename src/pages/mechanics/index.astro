@@ -5,26 +5,26 @@ import { getCelesteData } from '../../lib/celesteApi';
 
 const data = await getCelesteData();
 const chapterMap = new Map(data.chapters.map((ch) => [ch.id, ch]));
-const difficulties = ['All', 'Beginner', 'Intermediate', 'Advanced', 'Expert'];
+const difficulties = ['Todas', 'Principiante', 'Intermedio', 'Avanzado', 'Experto'];
 ---
 
 <BaseLayout
-  title="Mechanics & Collectibles"
-  description="Master Celeste movement mechanics, speedrun tech, and collectibles."
+  title="Mecánicas y Coleccionables"
+  description="Domina las mecánicas de movimiento de Celeste, técnicas de speedrun y coleccionables."
   dataSource={data.source}
 >
   <header class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
     <div>
-      <p class="text-xs font-semibold tracking-wider text-golden-400 uppercase">Movement & Secrets</p>
+      <p class="text-xs font-semibold tracking-wider text-golden-400 uppercase">Movimiento y Secretos</p>
       <h1 class="mt-1 font-display text-3xl font-bold tracking-tight text-frost-50 sm:text-4xl">
-        Mechanics & Collectibles
+        Mecánicas y Coleccionables
       </h1>
       <p class="mt-2 max-w-2xl text-sm text-frost-400">
-        Filter movement techniques by difficulty tier and see which chapter introduces each mechanic.
+        Filtra las técnicas de movimiento por nivel de dificultad y descubre en qué capítulo se introduce cada mecánica.
       </p>
     </div>
 
-    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter mechanics by difficulty">
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar mecánicas por dificultad">
       {difficulties.map((diff, idx) => (
         <button
           type="button"
@@ -43,7 +43,7 @@ const difficulties = ['All', 'Beginner', 'Intermediate', 'Advanced', 'Expert'];
   </header>
 
   <section class="mt-8">
-    <h2 class="font-display text-xl font-bold text-frost-50">Movement & Speedrun Tech</h2>
+    <h2 class="font-display text-xl font-bold text-frost-50">Movimiento y Técnicas Avanzadas</h2>
     <div id="mech-grid" class="mt-4 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {data.mechanics.map((mech) => {
         const chapter = chapterMap.get(mech.introducedChapterId);
@@ -77,7 +77,7 @@ const difficulties = ['All', 'Beginner', 'Intermediate', 'Advanced', 'Expert'];
                   href={`/chapters/${chapter.id}`}
                   class="text-xs font-semibold text-dash-400 hover:underline"
                 >
-                  Introduced in Ch {chapter.number}: {chapter.name} →
+                  Introducida en Cap {chapter.number}: {chapter.name} →
                 </a>
               </div>
             )}
@@ -88,18 +88,18 @@ const difficulties = ['All', 'Beginner', 'Intermediate', 'Advanced', 'Expert'];
 
     <div id="mech-empty" class="mt-6 hidden">
       <EmptyState
-        title="No mechanics in this difficulty"
-        message="Select another difficulty tier to view techniques."
+        title="Sin mecánicas en esta dificultad"
+        message="Selecciona otro nivel de dificultad para ver las técnicas disponibles."
         resetId="mech-reset-btn"
       />
     </div>
   </section>
 
-  <!-- Collectibles -->
+  <!-- Coleccionables -->
   <section class="mt-14">
-    <h2 class="font-display text-2xl font-bold text-frost-50">Collectibles</h2>
+    <h2 class="font-display text-2xl font-bold text-frost-50">Coleccionables</h2>
     <p class="mt-1 text-sm text-frost-400">
-      Optional challenges, cassette tapes, and crystal hearts hidden across the mountain.
+      Desafíos opcionales, cintas de casete y corazones de cristal ocultos en toda la montaña.
     </p>
 
     <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -124,7 +124,7 @@ const difficulties = ['All', 'Beginner', 'Intermediate', 'Advanced', 'Expert'];
                   href={`/chapters/${chapter.id}`}
                   class="mt-2 inline-block font-semibold text-dash-400 hover:underline"
                 >
-                  Found in Ch {chapter.number}: {chapter.name} →
+                  Se encuentra en Cap {chapter.number}: {chapter.name} →
                 </a>
               )}
             </div>
@@ -140,7 +140,7 @@ const difficulties = ['All', 'Beginner', 'Intermediate', 'Advanced', 'Expert'];
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-mech-card]'));
   const emptyBox = document.getElementById('mech-empty');
   const resetBtn = document.getElementById('mech-reset-btn');
-  let activeDiff = 'All';
+  let activeDiff = 'Todas';
 
   function updateButtons() {
     for (const btn of buttons) {
@@ -154,7 +154,7 @@ const difficulties = ['All', 'Beginner', 'Intermediate', 'Advanced', 'Expert'];
   function applyFilter() {
     let visible = 0;
     for (const card of cards) {
-      const show = activeDiff === 'All' || card.dataset.difficulty === activeDiff;
+      const show = activeDiff === 'Todas' || card.dataset.difficulty === activeDiff;
       card.classList.toggle('hidden', !show);
       if (show) visible++;
     }
@@ -163,14 +163,14 @@ const difficulties = ['All', 'Beginner', 'Intermediate', 'Advanced', 'Expert'];
 
   for (const btn of buttons) {
     btn.addEventListener('click', () => {
-      activeDiff = btn.dataset.diffBtn ?? 'All';
+      activeDiff = btn.dataset.diffBtn ?? 'Todas';
       updateButtons();
       applyFilter();
     });
   }
 
   resetBtn?.addEventListener('click', () => {
-    activeDiff = 'All';
+    activeDiff = 'Todas';
     updateButtons();
     applyFilter();
   });
