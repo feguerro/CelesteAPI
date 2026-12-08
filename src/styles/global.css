@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mountain-950: #080a12;
+  --color-mountain-900: #0f1322;
+  --color-mountain-800: #181e36;
+  --color-mountain-700: #252e52;
+  --color-frost-50: #f8fafc;
+  --color-frost-200: #cbd5e1;
+  --color-frost-400: #94a3b8;
+  --color-strawberry-500: #ff3b5c;
+  --color-strawberry-600: #e11d48;
+  --color-dash-400: #38bdf8;
+  --color-dash-500: #0ea5e9;
+  --color-badeline-400: #c084fc;
+  --color-badeline-500: #a855f7;
+  --color-golden-400: #fbbf24;
+
+  --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-mountain-950);
+    color: var(--color-frost-50);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgb(56 189 248 / 0.1), transparent 38%),
+      radial-gradient(circle at 85% 20%, rgb(168 85 247 / 0.1), transparent 40%),
+      radial-gradient(circle at 50% 90%, rgb(255 59 92 / 0.08), transparent 45%);
+  }
+}

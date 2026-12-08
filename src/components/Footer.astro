@@ -1,0 +1,37 @@
+---
+interface Props {
+  dataSource: 'api' | 'fallback';
+}
+
+const { dataSource } = Astro.props;
+---
+
+<footer class="mt-20 border-t border-white/10 bg-mountain-950/90">
+  <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+    <div>
+      <p class="font-display text-sm font-semibold text-frost-50">
+        Celeste Mountain Compendium
+      </p>
+      <p class="mt-1 text-xs text-frost-400">
+        Built with Astro + Tailwind CSS v4 · Powered by CelesteAPI.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 text-xs">
+      <span
+        class:list={[
+          'inline-flex items-center gap-2 rounded-full border px-3 py-1 font-medium',
+          dataSource === 'api'
+            ? 'border-emerald-400/30 bg-emerald-500/10 text-emerald-300'
+            : 'border-dash-400/30 bg-dash-400/10 text-dash-400',
+        ]}
+      >
+        <span class="h-2 w-2 rounded-full bg-current"></span>
+        {dataSource === 'api' ? 'Live CelesteAPI Connected' : 'Local Snapshot Mode'}
+      </span>
+      <a href="/chapters" class="text-frost-400 transition hover:text-frost-50">Chapters</a>
+      <a href="/soundtrack" class="text-frost-400 transition hover:text-frost-50">OST</a>
+      <a href="/mechanics" class="text-frost-400 transition hover:text-frost-50">Tech</a>
+    </div>
+  </div>
+</footer>

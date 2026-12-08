@@ -1,0 +1,27 @@
+---
+interface Props {
+  title?: string;
+  message?: string;
+  resetId?: string;
+}
+
+const {
+  title = 'No results found on this ridge',
+  message = 'Try clearing your search or selecting a different filter.',
+  resetId,
+} = Astro.props;
+---
+
+<div class="rounded-2xl border border-dashed border-white/15 bg-mountain-900/50 p-10 text-center">
+  <p class="font-display text-lg font-semibold text-frost-50">{title}</p>
+  <p class="mx-auto mt-2 max-w-md text-sm text-frost-400">{message}</p>
+  {resetId && (
+    <button
+      id={resetId}
+      type="button"
+      class="mt-5 inline-flex items-center rounded-xl bg-white/10 px-4 py-2 text-sm font-medium text-frost-50 transition hover:bg-white/20"
+    >
+      Reset filters
+    </button>
+  )}
+</div>
